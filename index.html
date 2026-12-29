@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<!-- TEMPEL TAUTAN /exec DARI APPS SCRIPT DI ANTARA DUA TANDA KUTIP PADA BARIS DI BAWAH INI -->
+<script>const TAUTAN_API = '';</script>
+<title>Teman Belajar</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+/* Warna lembut dan tetap: biru untuk belajar, jingga untuk bicara, hijau untuk fokus. */
+:root{color-scheme:light;--tinta:#25324b;--redup:#4d5b75;--kertas:#fffdf8;--garis:#d3dce6;--muda:#fff1cc;--tema:#2a62a8;--lembut:#d9e8fa;--latar:#dcecf5}
+.belajar{--tema:#2a62a8;--lembut:#d9e8fa;--latar:#dfecf8}
+.bicara{--tema:#a1472a;--lembut:#ffe2d1;--latar:#fcebdf}
+.fokusan{--tema:#1d6b5c;--lembut:#cfeee2;--latar:#ddf1e9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+/* Gambar bawaan dan benda yang dihitung, dipakai murid dan guru. */
+.adegan{display:block;width:100%;height:auto;border-radius:14px}
+.hitung{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.hitung>b{font-size:1em}
+.lima{display:inline-grid;grid-template-columns:repeat(var(--n),1.25em);gap:.12em;justify-items:center;line-height:1.2}
+.hitung .lima{border:2px solid var(--garis);border-radius:14px;padding:6px 8px;background:#fff}
+.lima i{font-style:normal}
+</style>
+<style id="gayaMurid">
+html,body{height:100%}
+body{margin:0;background:var(--latar);color:var(--tinta);font:18px/1.5 Andika,Verdana,sans-serif;overflow-x:clip}
+main{max-width:940px;min-height:100%;margin:auto;padding:18px 16px 40px}
+h1{font-size:clamp(34px,7vw,50px);line-height:1.05;margin:8px 0 6px}
+h2{font-size:clamp(25px,5vw,34px);line-height:1.2;margin:0 0 12px}
+h3{font-size:22px;margin:22px 0 10px}
+p{margin:0 0 12px;max-width:62ch}
+button,input,select{font:inherit;color:inherit;min-height:48px;border-radius:16px;border:2px solid var(--tema);background:var(--kertas);padding:8px 18px}
+button{cursor:pointer;font-weight:700}
+button:hover{background:var(--lembut)}
+button:disabled{cursor:default}
+:focus-visible{outline:4px solid var(--tinta);outline-offset:3px}
+.utama,.utama:hover{background:var(--tema);color:#fff}.utama:hover{filter:brightness(.88)}
+.kartu{background:var(--kertas);border-radius:28px;padding:clamp(18px,4vw,34px);margin-top:16px}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kecil{font-size:15px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.menu button{padding:14px 16px;border:0;border-radius:24px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;min-height:108px;background:var(--lembut);box-shadow:0 5px 0 var(--tema)}
+.menu button:hover{filter:brightness(1.03)}.menu button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--tema)}
+.menu .gb{grid-row:span 2;background:var(--kertas);border-radius:20px;width:80px;height:80px;display:grid;place-items:center}.ikon{width:60px;height:60px;display:block}
+.menu b{font-size:21px;line-height:1.2;align-self:end}.menu small{font-weight:400;font-size:15px;line-height:1.35;align-self:start}
+.kelompok{display:flex;align-items:center;gap:10px}.kelompok::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--tema)}
+body:not(.belajar,.bicara,.fokusan){background:#eef7fa}
+.sampul{position:relative;margin:-18px calc(50% - 50vw) 0;padding:26px max(16px,calc(50vw - 454px));min-height:270px;overflow:hidden;background:#cfe7f3}
+.sampul>svg{position:absolute;inset:0;width:100%;height:100%}.sampul .kucing{inset:auto max(20px,calc(50vw - 900px)) 6px auto;width:auto;height:148px}
+.sampul h1,.sampul p{position:relative}.sampul p{font-size:20px;max-width:22em}
+@media(max-width:600px){.sampul{min-height:300px;padding-top:20px}.sampul .kucing{height:128px;right:14px}.sampul h1{font-size:38px}}
+.sampul #guru{position:absolute;z-index:1;top:22px;right:max(16px,calc(50vw - 900px))}
+@media(max-width:600px){.sampul #guru{position:relative;top:0;right:0;display:block;margin:0 0 12px auto}.sampul:has(#guru){min-height:356px}.sampul:has(#guru)>svg:first-child{top:auto;height:300px}}
+.isian{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 0}
+.isian select{max-width:100%}
+input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:var(--tema)}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:8px}
+.titik{display:flex;gap:8px;margin:2px 0 18px}.titik i{flex:1;max-width:64px;height:14px;border-radius:9px;background:var(--garis)}.titik .isi{background:var(--tema)}
+.bilah{height:14px;background:var(--garis);border-radius:9px;overflow:hidden;margin:4px 0 18px}.bilah i{display:block;height:100%;background:var(--tema)}
+.gbr{font-size:clamp(34px,8vw,54px);line-height:1.35;overflow-wrap:anywhere;margin-bottom:6px}
+.gbr img,.ubin img{max-width:100%;max-height:220px;border-radius:12px}
+.tanya{font-size:clamp(26px,5.5vw,40px);line-height:1.25;font-weight:700;margin:0 0 16px}
+.contoh,.bantu{border-radius:16px;padding:14px 18px;margin:0 0 16px;background:var(--muda)}.bantu{background:var(--lembut)}
+.pilih{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.pilih button{font-size:23px;min-height:74px;line-height:1.25;border-radius:20px;box-shadow:0 4px 0 var(--tema)}.pilih button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tema)}.pilih button:disabled{box-shadow:none;transform:none}
+.pilih .coba{border-style:dashed;color:var(--redup);border-color:#8a96aa;background:none}
+.pilih .benar{background:var(--tema);color:#fff}.pilih .benar::before{content:"✓ "}
+.teman{display:flex;align-items:center;gap:12px;min-height:30px;margin:16px 0 8px}.teman .kucing{height:76px;flex:none}.teman .kabar{margin:0}.teman .kucing+.kabar{background:var(--lembut);border-radius:18px;padding:10px 16px}
+.besar .kucing{height:clamp(140px,24vh,190px);display:block;margin:0 auto 10px}
+#jawab{font-size:28px;width:170px}
+.pilih.ringkas{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.kabar{min-height:30px;font-weight:700;margin:16px 0 8px}
+.ubinan{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.ubin{min-height:136px;padding:10px;font-size:19px;background:var(--w,var(--kertas));line-height:1.2;position:relative}
+.ubin span{display:block;font-size:50px;line-height:1.25}
+.ubin i{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:var(--tema);color:#fff;font-style:normal;line-height:34px}
+.pita{min-height:76px;font-size:25px;font-weight:700;border-bottom:3px solid var(--tema);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:14px}
+.pita img{height:44px;border-radius:8px;vertical-align:middle}
+.pita em{font-weight:400;font-style:normal;font-size:18px}
+[data-k]{background:var(--w)}[aria-pressed=true],[aria-pressed=true]:hover{background:var(--tema);color:#fff}
+.besar{text-align:center}.besar .gbr{font-size:clamp(80px,20vw,120px);line-height:1.2}.besar .baris{justify-content:center}.besar p{margin-inline:auto}
+.waktu{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:10px}
+.ubin[aria-pressed=true],.ubin[aria-pressed=true]:hover{background:var(--lembut);color:inherit;box-shadow:0 0 0 3px var(--tema)}.utama:disabled{opacity:.45}
+.jam{--p:100%;width:62px;height:62px;border-radius:50%;background:conic-gradient(var(--tema) var(--p),var(--lembut) 0);border:5px solid var(--kertas);box-shadow:0 0 0 3px var(--tema);flex:none}
+.besar .jam{width:150px;height:150px;margin:12px auto}
+.depan{font-size:clamp(48px,14vw,84px);font-weight:700;line-height:1.35}
+ol{list-style:none;margin:18px 0 0;padding:0}
+li{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:2px solid var(--garis)}
+li span:first-child{font-size:30px}li.kini{font-weight:700}li.usai{color:var(--redup);text-decoration:line-through}li span:first-child{flex:none}li small{margin-left:auto;white-space:nowrap}li button{flex:none}li .kal{min-width:0}
+#kode{flex:1 1 130px;min-width:0;max-width:260px}
+.susun{position:sticky;top:0;background:var(--kertas);z-index:2;padding:6px 0 12px;margin-bottom:8px}
+.besarkan{font-size:clamp(38px,9vw,52px)!important;line-height:1.2}.besarkan img{height:56px;border-radius:8px}li img{max-height:56px}
+.tiru .jam{width:92px;height:92px;margin:8px auto}
+@media(max-width:480px){.susun .baris{flex-wrap:nowrap;gap:6px}.susun button{padding-inline:6px;font-size:16px;flex:1 1 auto;white-space:nowrap}.pita{min-height:58px;font-size:21px;margin-bottom:8px}.besar .jam{width:120px;height:120px}}
+@media(min-width:900px){.sisi{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;align-items:center}}
+.kalimat{display:block;width:100%;text-align:left;font-weight:400;font-size:clamp(21px,4.5vw,27px);line-height:1.5;border-color:transparent;padding:8px 14px}
+.kalimat.kini{background:var(--muda);border-color:var(--tema)}
+.guru{border-top:2px solid var(--garis);margin-top:22px;padding-top:16px}
+body.polos{background:var(--kertas)}body.polos .kartu{padding-inline:0}
+.peringatan{background:var(--muda);border-radius:14px;padding:10px 16px;font-size:16px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:8px 0 0;font-size:16px}dd{margin:0;font-weight:700}
+.maju{display:flex;justify-content:flex-end}.maju:has([hidden]){display:none}
+.maju #lanjut{min-height:68px;min-width:min(100%,260px);font-size:24px;display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;padding-inline:28px;box-shadow:0 4px 0 var(--tinta)}
+.panah{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.ajak{font-weight:700;margin:0 0 8px}
+.gbr>.adegan{max-width:300px}
+.pilih.berisi{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.pilih.berisi button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:12px}
+.isyarat{font-size:20px;max-width:190px;width:100%;display:grid;place-items:center;flex:1}.pilih.berisi .kata{font-size:24px;line-height:1.2}
+.pilih .benar .lima{background:var(--kertas);border-radius:10px;padding:5px}
+.kali{color:#b3401f;font-size:1.15em;padding:0 .1em}.artikali{font-size:20px}
+.kelompokbenda{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:19px;margin-bottom:18px}.kelompokbenda .lima{border:2px solid var(--tema);border-radius:16px;padding:8px 10px;background:#fff;align-content:center}
+.cara{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;max-width:none}.cara b{width:30px;height:30px;border-radius:50%;background:var(--tema);color:#fff;display:grid;place-items:center;margin-left:4px}
+.suku{font-size:26px;letter-spacing:.04em;color:var(--redup)}
+.adeganan{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}@media(max-width:480px){.adeganan{grid-template-columns:1fr 1fr}}.adeganan .ubin{padding:8px}.adeganan small{display:block;font-size:17px;line-height:1.3;font-weight:400;margin-top:8px}
+li .adegan{width:clamp(104px,26vw,150px)}
+.peringatan{margin-bottom:12px}.peringatan summary{min-height:36px}
+.contoh summary{padding-top:2px;min-height:32px}
+li:has(.adegan){flex-wrap:wrap}li:has(.adegan) .kal{flex:1 1 120px}
+@media(max-width:480px){.pilih.berisi{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.pilih.berisi button{padding:10px 6px}.isyarat{font-size:15px}.pilih.berisi .kata{font-size:20px}li .adegan{width:96px}}
+.dengaran{display:flex;gap:12px;align-items:center;justify-content:space-between}.bantu .dengaran+.dengaran{margin-top:8px}
+.dengar{flex:none;width:52px;min-height:52px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--kertas)}.dengar svg{width:28px;height:28px;fill:none;stroke:var(--tema);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gambarcontoh{font-size:22px;margin-top:6px}
+.siapucap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.siapucap button{font-weight:400;border-style:dashed;padding-inline:14px}
+</style>
+<style id="gayaGuru" media="not all">
+html,body{height:100%}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:16px/1.5 Andika,Verdana,sans-serif;overflow-x:clip}
+.rangka{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100%}
+nav{background:var(--latar);padding:18px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+nav strong{font-size:21px;line-height:1.1;padding:0 6px 14px;display:flex;align-items:center;gap:8px}nav strong .kucing{width:54px;height:58px;flex:none}
+nav button{border:0;background:none;text-align:left;display:flex;gap:10px;align-items:center;padding:8px 12px}
+nav button svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button:not([aria-current]):hover{background:#c6dfec}
+nav [aria-current=page],nav [aria-current=page]:hover{background:var(--tema);color:#fff}
+main{padding:22px clamp(16px,3vw,34px) 60px;max-width:1080px;width:100%}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px}
+h2{font-size:20px;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid #7f87ab;background:#fff;padding:7px 14px}
+textarea{width:100%;min-height:104px;line-height:1.5;resize:vertical}
+button{cursor:pointer;font-weight:700;border-color:var(--tema)}
+button:hover{background:var(--lembut)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.utama,.utama:hover{background:var(--tema);color:#fff}.utama:hover{filter:brightness(.88)}
+.bahaya{color:#a3241b;border-color:#a3241b}
+.polos{border:0;background:none;text-decoration:underline;padding-inline:6px}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sela{justify-content:space-between}
+.redup{color:var(--redup)}.kecil{font-size:14px}
+.masuk{max-width:460px;margin:auto}.masuk .salam{margin:14px 0 18px}.masuk .utama{width:100%;min-height:50px}.rangka:has(nav[hidden]){display:block}.rangka:has(nav[hidden]) main{margin:auto}
+.langkah{list-style:none;margin:0;padding:0}
+.langkah li,.item{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--garis)}
+.langkah .cek{width:28px;height:28px;border-radius:50%;border:2px solid var(--tinta);display:grid;place-items:center;flex:none;font-weight:700}
+.langkah .sudah .cek{background:#1d6b5c;border-color:#1d6b5c;color:#fff}
+.isi{flex:1 1 230px}.isi b{display:block;overflow-wrap:anywhere}.isi span{color:var(--redup);font-size:15px;overflow-wrap:anywhere}
+.item .gb{font-size:28px;width:46px;text-align:center;overflow:hidden;white-space:nowrap;flex:none}.item .gb img{width:44px;height:44px;object-fit:cover;border-radius:8px;display:block}
+.cap{border-radius:99px;padding:2px 11px;font-size:14px;font-weight:700;border:1.5px solid var(--tinta);white-space:nowrap}
+.cap.terbit{background:#cfeee2;border-color:#1d6b5c;color:#17564a}
+.tab{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}.langkah li{flex-wrap:nowrap}.langkah .isi{flex:1 1 0}
+[aria-pressed=true],[aria-pressed=true]:hover{background:var(--tema);color:#fff}
+.kelompok{margin-top:14px;border:1.5px solid var(--garis);border-radius:16px;padding:4px 16px}
+.kelompok summary{cursor:pointer;font-weight:700;padding:12px 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.kelompok summary::before{content:"▸"}.kelompok[open] summary::before{content:"▾"}.kelompok summary>span:first-of-type{flex:1 1 180px}
+.alat{padding-bottom:12px}
+.medan{margin-bottom:14px}.medan label,.medan .label{display:block;font-weight:700;margin-bottom:3px}.medan small{display:block;color:var(--redup);font-size:14px;margin-top:3px}
+.medan input:not([type=checkbox]):not([type=radio]),.medan select{width:100%}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 18px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;accent-color:var(--tema);flex:none;margin:0}
+.saklar{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--garis);cursor:pointer;font-weight:400}
+.medan .saklar{display:flex;font-weight:400;margin:0}.saklar span{flex:1}.saklar b{display:block}.saklar small{color:var(--redup);font-size:14px}
+.kotak{background:var(--muda);border-radius:16px;padding:14px 18px;margin:14px 0}
+.lihat{border:1.5px dashed #7f87ab;border-radius:16px;padding:14px 18px;margin-bottom:14px}.lihat .gbr{font-size:34px}.lihat .gbr img{max-height:140px;max-width:100%;border-radius:10px}
+.lihat .t{font-size:21px;font-weight:700;line-height:1.3;white-space:pre-line}.lihat .p{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.lihat .p span{border:1.5px solid var(--tinta);border-radius:10px;padding:4px 12px}.lihat .p .ok{background:var(--tema);color:#fff}
+dialog{border:0;border-radius:20px;padding:0;background:var(--kertas);width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:inherit;overflow:auto}
+dialog::backdrop{background:#1c2756aa}
+dialog form,dialog .dalam{padding:20px clamp(16px,4vw,28px) 0}
+dialog h2{margin:0 0 14px;font-size:24px}
+.kaki{position:sticky;bottom:0;background:var(--kertas);padding:12px 0 18px;border-top:1px solid var(--garis);display:flex;flex-wrap:wrap;gap:10px}
+.salah{color:#a3241b;font-weight:700;margin:0 0 8px}.salah:empty{display:none}
+#pesan{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:14px;max-width:calc(100vw - 32px);z-index:9;font-weight:700}
+#cetak{display:none}
+.salam{background:var(--latar);border-radius:24px;padding:18px 24px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;overflow:hidden}.salam>div{padding-bottom:18px}.salam p{margin:0}.salam .kucing{height:118px;flex:none}
+.fokusnya{background:var(--lembut);border-radius:20px;padding:4px 18px 8px;margin-top:14px}.fokusnya h2{margin:12px 0 6px;color:var(--tema)}.fokusnya .saklar{border-top-color:#25324b22}.ikon{width:44px;height:44px;flex:none}
+.item .ikon{width:42px;height:42px}.bulat{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none;background:var(--lembut);color:var(--tema)}
+.kemajuan{height:10px;border-radius:9px;background:var(--garis);overflow:hidden;max-width:260px;margin-top:6px}.kemajuan i{display:block;height:100%;background:var(--tema)}
+@media(max-width:760px){
+ .rangka{display:block}
+ nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;z-index:5;border-top:2px solid var(--tema)}
+ nav strong{display:none}
+ nav button{flex:1 1 0;flex-direction:column;gap:1px;padding:5px 1px;font-size:13px;line-height:1.2;justify-content:center;border-radius:10px;min-height:54px;text-align:center}
+ main{padding-bottom:110px}h1{font-size:27px}
+ #pesan{bottom:84px;width:max-content}
+ .tab{display:grid;grid-template-columns:repeat(3,1fr)}.tab button{padding-inline:4px}.alat button{flex:1 1 42%;padding-inline:6px}
+ .item .aksi{width:100%}.item .aksi button{flex:1}
+}
+@media print{
+ body>*:not(#cetak){display:none!important}
+ #cetak{display:block;font-size:15pt}#cetak h1{font-size:22pt}
+ #cetak .s{break-inside:avoid;margin:0 0 9mm}#cetak .g{font-size:26pt;line-height:1.3}#cetak .g img{max-height:30mm;max-width:100%}
+ #cetak .o{display:inline-block;border:1pt solid #000;border-radius:3mm;padding:1.5mm 5mm;margin:2mm 3mm 0 0}
+ #cetak .u{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}#cetak .u div{border:1pt solid #000;border-radius:3mm;text-align:center;padding:4mm;break-inside:avoid;font-weight:700}#cetak .u .g{font-size:44pt;border:0;padding:0}
+ #cetak .garis{border-bottom:1pt solid #000;width:55mm;height:10mm;display:inline-block}
+}
+.item .gb:has(.adegan){width:72px}.lihat .adegan{max-width:260px}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;max-height:300px;overflow:auto;margin-top:8px;padding:8px;border:1.5px solid var(--garis);border-radius:14px}.galeri button{padding:4px;font-size:26px;line-height:1.2;min-height:48px}.galeri .besar{grid-column:span 2}
+@media print{#cetak .adegan{width:55mm}#cetak .hitung .lima{border-color:#000}}
+</style>
+</head>
+<body>
+<script>
+{
+// ---------- gambar: Oyen si kucing dan ikon delapan aplikasi ----------
+function kucing(suasana = 'biasa') {
+  const senang = suasana !== 'biasa', kaki = 'stroke="#f0a35c" stroke-width="15" fill="none" stroke-linecap="round"';
+  return `<svg class="kucing" viewBox="0 0 140 150" aria-hidden="true">
+    <path d="M100 128c30 4 34-22 22-36" stroke="#dc8b45" stroke-width="11" fill="none" stroke-linecap="round"/>
+    ${senang ? `<path d="M42 102C24 94 16 80 17 64M98 102c18-8 26-22 25-38" ${kaki}/>` : ''}
+    <path d="M36 144c-5-40 10-60 34-60s39 20 34 60z" fill="#f0a35c"/><ellipse cx="70" cy="124" rx="19" ry="20" fill="#fff1dc"/>
+    ${senang ? '' : '<path d="M47 108q-3 16 7 24M93 108q3 16-7 24" stroke="#dc8b45" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+    <ellipse cx="52" cy="143" rx="13" ry="7" fill="#fff1dc"/><ellipse cx="88" cy="143" rx="13" ry="7" fill="#fff1dc"/>
+    <path d="M30 46 27 9l31 19zM110 46l3-37-31 19z" fill="#f0a35c"/><path d="M35 35 33 19l14 9zM105 35l2-16-14 9z" fill="#f7c3b0"/>
+    <ellipse cx="70" cy="54" rx="45" ry="37" fill="#f0a35c"/><path d="M70 19v13M58 21l2 10M82 21l-2 10" stroke="#dc8b45" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="70" cy="68" rx="22" ry="16" fill="#fff1dc"/>
+    ${senang ? '<path d="M45 53q7-10 14 0M81 53q7-10 14 0" stroke="#25324b" stroke-width="4" fill="none" stroke-linecap="round"/>' : '<circle cx="52" cy="51" r="6" fill="#25324b"/><circle cx="88" cy="51" r="6" fill="#25324b"/><circle cx="54" cy="49" r="2" fill="#fff"/><circle cx="90" cy="49" r="2" fill="#fff"/>'}
+    <ellipse cx="38" cy="65" rx="6" ry="4" fill="#f59f8b"/><ellipse cx="102" cy="65" rx="6" ry="4" fill="#f59f8b"/>
+    <path d="M65 60h10l-5 6z" fill="#8a4a34"/><path d="${senang ? 'M61 69q9 13 18 0z' : 'M61 69q5 6 9 0q4 6 9 0'}" stroke="#8a4a34" stroke-width="3" fill="${senang ? '#d9705c' : 'none'}" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M42 87q28 15 56 0l1 10q-29 14-58 0z" style="fill:var(--tema)"/><path d="M84 97l12-3 4 20-12 3z" style="fill:var(--tema)"/></svg>`;
+}
+const IKON = (() => {
+  const t = 'style="fill:var(--tema)"', g = 'fill="none" style="stroke:var(--tema)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"', k = 'fill="#ffd27a"', p = 'fill="#fff"';
+  const isi = {
+    elkpd: `<rect x="10" y="6" width="36" height="50" rx="6" ${t}/><rect x="15" y="12" width="26" height="38" rx="2" ${p}/><path d="M20 21l3 3 5-6M20 34l3 3 5-6M33 22h4M33 35h4" ${g} stroke-width="3"/><path d="M36 50l3-10 14-15 7 7-14 15z" ${k}/><path d="M36 50l3-10 7 7z" fill="#f3b9a0"/>`,
+    kartu: `<rect x="8" y="14" width="30" height="42" rx="6" ${k} transform="rotate(-12 23 35)"/><rect x="24" y="9" width="32" height="45" rx="6" ${t}/><rect x="28" y="13" width="24" height="37" rx="3" ${p}/><path d="M40 21l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" ${k}/>`,
+    bacaan: `<path d="M32 16C24 9 14 9 5 11v40c9-2 19-2 27 5 8-7 18-7 27-5V11c-9-2-19-2-27 5z" ${t}/><path d="M29 19c-6-4-12-5-19-4v30c7-1 13 0 19 4zM35 19c6-4 12-5 19-4v30c-7-1-13 0-19 4z" ${p}/><path d="M15 24q5 0 9 2M15 33q5 0 9 2M49 24q-5 0-9 2M49 33q-5 0-9 2" ${g} stroke-width="3"/>`,
+    papan: `<path d="M12 8h40a7 7 0 017 7v24a7 7 0 01-7 7H31L18 57V46h-6a7 7 0 01-7-7V15a7 7 0 017-7z" ${t}/><circle cx="24" cy="23" r="4" ${p}/><circle cx="41" cy="23" r="4" ${p}/><path d="M22 32q10 10 21 0z" ${k}/>`,
+    tirukan: `<path d="M6 24h11l15-13v42L17 40H6z" ${t}/><path d="M41 24q6 8 0 16M50 17q11 15 0 30" ${g}/><circle cx="14" cy="32" r="4" ${k}/>`,
+    cerita: `<rect x="5" y="9" width="54" height="40" rx="7" ${t}/><rect x="10" y="14" width="44" height="30" rx="3" fill="#eaf6fb"/><circle cx="21" cy="23" r="5" ${k}/><path d="M10 44l14-13 9 8 9-12 12 14v3z" fill="#8cc9a1"/><circle cx="22" cy="57" r="3" ${t}/><circle cx="32" cy="57" r="3" ${t}/><circle cx="42" cy="57" r="3" ${t}/>`,
+    jadwal: `<path d="M14 12 7 19M50 12l7 7" ${g}/><circle cx="32" cy="34" r="25" ${t}/><circle cx="32" cy="34" r="19" ${p}/><path d="M32 34V15a19 19 0 0116 29z" ${k}/><path d="M32 22v12l8 6" ${g}/>`,
+    misi: `<path d="M22 42 12 52l2-14 10-9zM42 42l10 10-2-14-10-9z" ${k}/><path d="M32 4c11 9 14 21 9 40H23C18 25 21 13 32 4z" ${t}/><circle cx="32" cy="24" r="6" ${p}/><path d="M27 48h10l-5 12z" fill="#f08a5d"/>`
+  };
+  const hasil = {};
+  Object.keys(isi).forEach(n => { hasil[n] = `<svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">${isi[n]}</svg>`; });
+  return hasil;
+})();
+
+// ---------- gambar bawaan: tokoh anak dan benda nyata untuk cerita dan wudu ----------
+const ADEGAN = (() => {
+  const KULIT = '#f0bd92', BAYANG = '#dc9f72', RAMBUT = '#3b2c2a', GARIS = '#25324b';
+  const tangan = d => `<path d="${d}" fill="none" stroke="${KULIT}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const lengan = (d, w) => `<path d="${d}" fill="none" stroke="${w}" stroke-width="17" stroke-linecap="round"/>`;
+  const tetes = a => a.map(([x, y]) => `<path d="M${x} ${y}q-6 9 0 12q6-3 0-12z" fill="#3f97d6"/>`).join('');
+  /** Kepala menghadap depan, berpusat di x,y. */
+  function kepala(x, y, { mata = 'buka', mulut = 'senyum', peci = false, busa = false } = {}) {
+    return `<g transform="translate(${x} ${y})"><circle cx="-27" cy="3" r="6" fill="${KULIT}"/><circle cx="27" cy="3" r="6" fill="${KULIT}"/>
+      <circle r="27" fill="${KULIT}"/><path d="M-27 -3C-27 -34 27 -34 27 -3C18 -12 8 -15 -6 -14C-16 -13 -22 -9 -27 -3z" fill="${RAMBUT}"/>
+      ${peci ? '<path d="M-26 -13L-22 -36Q0 -42 22 -36L26 -13Q0 -21 -26 -13z" fill="#25324b"/>' : ''}
+      ${busa ? '<g fill="#fff" stroke="#bfe0f2" stroke-width="1.5"><circle cx="-17" cy="-22" r="9"/><circle cx="0" cy="-29" r="11"/><circle cx="17" cy="-22" r="9"/></g>' : ''}
+      ${mata === 'buka' ? `<circle cx="-10" cy="2" r="3.6" fill="${GARIS}"/><circle cx="10" cy="2" r="3.6" fill="${GARIS}"/>` : `<path d="M-15 2q5 5 10 0M5 2q5 5 10 0" stroke="${GARIS}" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+      <path d="M-3 7q3 3 6 0" stroke="${BAYANG}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      ${mulut === 'senyum' ? '<path d="M-8 13q8 8 16 0" stroke="#a2453a" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<ellipse cy="15" rx="6" ry="5" fill="#a2453a"/>'}
+      <circle cx="-18" cy="10" r="4" fill="#ec9a86" opacity=".7"/><circle cx="18" cy="10" r="4" fill="#ec9a86" opacity=".7"/></g>`;
+  }
+  const badan = (x, y, w, t = 60) => `<path d="M${x - 24} ${y + t}V${y + 18}q0-18 24-18t24 18v${t - 18}z" fill="${w}"/>`;
+  const keran = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0h30q10 0 10 10v8" fill="none" stroke="#8796ab" stroke-width="11"/><path d="M14 -3v-10M5 -14h18" stroke="#5f6f86" stroke-width="6" stroke-linecap="round"/></g>`;
+  const alir = (x, y, t) => `<path d="M${x} ${y}v${t}" stroke="#5bb0e6" stroke-width="9" stroke-linecap="round"/><path d="M${x - 1} ${y + 4}v${t - 10}" stroke="#d5effc" stroke-width="2.5" stroke-linecap="round"/>`;
+  const tanah = (y, lubang) => `<path d="M0 ${y}${lubang ? 'H78q2 34 24 34t24 -34' : ''}H200V150H0z" fill="#9a6a45"/><path d="M0 ${y}${lubang ? 'H78M126 ' + y : ''}H200" stroke="#7fb981" stroke-width="7"/><g fill="#7f5434"><circle cx="24" cy="${y + 22}" r="3"/><circle cx="52" cy="${y + 38}" r="3"/><circle cx="160" cy="${y + 20}" r="3"/><circle cx="182" cy="${y + 40}" r="3"/></g>`;
+  const matahari = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#ffc94d"/><path d="M${x} ${y - 25}v7M${x} ${y + 18}v7M${x - 25} ${y}h7M${x + 18} ${y}h7M${x - 18} ${y - 18}l5 5M${x + 13} ${y + 13}l5 5M${x + 18} ${y - 18}l-5 5M${x - 13} ${y + 13}l-5 5" stroke="#ffc94d" stroke-width="4" stroke-linecap="round"/>`;
+  const ubin = '<path d="M0 0h200v150H0z" fill="#d6ecf6"/><path d="M0 37h200M0 74h200M0 111h200M50 0v150M100 0v150M150 0v150" stroke="#fff" stroke-width="3"/>';
+  const langit = '<path d="M0 0h200v150H0z" fill="#d9eefa"/>';
+  const BIRU = '#3f7cc0', HIJAU = '#4c9b78', PUTIH = '#fff', JINGGA = '#f2a65a';
+  return {
+    'bangun-pagi': ['Anak bangun tidur di pagi hari', `<path d="M0 0h200v150H0z" fill="#fdebd0"/><rect x="118" y="12" width="66" height="54" rx="5" fill="#bfe3f7" stroke="#fff" stroke-width="6"/>${matahari(151, 42)}
+      <rect x="6" y="46" width="13" height="96" rx="5" fill="#a8703f"/><path d="M14 92h136v34H14z" fill="#fff"/><rect x="20" y="78" width="46" height="26" rx="11" fill="#fff" stroke="#d3dce6" stroke-width="2"/>
+      ${badan(62, 74, JINGGA, 34)}${lengan('M44 84Q34 74 32 62', JINGGA)}${lengan('M80 84Q92 74 94 62', JINGGA)}${tangan('M32 58L30 42')}${tangan('M94 58L97 42')}${kepala(62, 48, { mata: 'tutup', mulut: 'nguap' })}
+      <path d="M42 104q50 -12 112 0v32H42z" fill="${BIRU}"/><path d="M42 104q50 -12 112 0v9q-60 -11 -112 0z" fill="#8fb9e6"/><rect x="146" y="88" width="10" height="54" rx="4" fill="#a8703f"/>
+      <rect x="164" y="104" width="32" height="38" rx="3" fill="#c98d56"/><circle cx="180" cy="92" r="12" fill="#e2604c"/><circle cx="180" cy="92" r="8" fill="#fff"/><path d="M180 87v5h4" stroke="${GARIS}" stroke-width="2" fill="none"/>`],
+    'mandi': ['Anak mandi dengan air dan sabun', `${ubin}<path d="M150 0v22h-32" stroke="#8796ab" stroke-width="7" fill="none"/><path d="M94 32q6 -14 24 -14t24 14z" fill="#8796ab"/>${tetes([[100, 36], [118, 38], [135, 36], [92, 52], [144, 54], [150, 72], [84, 74]])}
+      ${badan(112, 88, KULIT, 40)}${kepala(112, 74, { mata: 'tutup', busa: true })}${tangan('M92 104Q74 98 80 78')}<rect x="66" y="64" width="22" height="14" rx="5" fill="#f58fa6" transform="rotate(-20 77 71)"/>
+      <path d="M36 106h152q-2 38 -24 38H60q-22 0 -24 -38z" fill="#fff" stroke="#b9cddd" stroke-width="3"/><path d="M36 106h152" stroke="#b9cddd" stroke-width="8" stroke-linecap="round"/><g fill="#fff" stroke="#bfe0f2" stroke-width="2"><circle cx="62" cy="102" r="10"/><circle cx="78" cy="98" r="8"/><circle cx="148" cy="100" r="11"/><circle cx="166" cy="102" r="8"/><circle cx="42" cy="70" r="6"/><circle cx="28" cy="50" r="4"/></g>
+      <path d="M6 118h22v24H6z" fill="#f0a35c"/><path d="M6 118h22" stroke="#dc8b45" stroke-width="5"/>`],
+    'makan-pagi': ['Anak makan nasi dan telur di meja', `<path d="M0 0h200v150H0z" fill="#e4f2ea"/><rect x="140" y="12" width="46" height="38" rx="4" fill="#bfe3f7" stroke="#fff" stroke-width="5"/>${badan(88, 72, BIRU, 50)}${lengan('M68 90Q54 100 60 112', BIRU)}${kepala(88, 48, { mulut: 'nguap' })}
+      ${lengan('M108 90Q126 96 124 86', BIRU)}${tangan('M124 82L118 74')}<path d="M118 72L101 65" stroke="#8796ab" stroke-width="5" stroke-linecap="round"/><ellipse cx="99" cy="64" rx="7" ry="4" fill="#fff" stroke="#8796ab" stroke-width="1.5"/>
+      <path d="M0 116h200v34H0z" fill="#c98d56"/><path d="M0 116h200" stroke="#a8703f" stroke-width="5"/><ellipse cx="92" cy="118" rx="44" ry="12" fill="#fff" stroke="#b9cddd" stroke-width="3"/><path d="M62 114q6 -22 24 -20t20 20z" fill="#fff" stroke="#d3dce6" stroke-width="2"/><ellipse cx="112" cy="112" rx="17" ry="7" fill="#fff" stroke="#e6dcc0"/><circle cx="112" cy="110" r="6" fill="#ffc02e"/>
+      <path d="M154 88h22l-3 32h-16z" fill="#e8f6fd" stroke="#9cc4dc" stroke-width="2.5"/><path d="M155 98h20l-2 20h-16z" fill="#7cc0ea"/><path d="M18 98h30q-2 20 -15 20t-15 -20z" fill="#e2604c"/><path d="M20 98q4 -9 13 -7t13 7z" fill="#5aa469"/>`],
+    'berangkat-madrasah': ['Anak membawa tas menuju madrasah', `${langit}${matahari(26, 26)}<path d="M0 104h200v46H0z" fill="#93c9a8"/><path d="M128 104L88 150h70l-8 -46z" fill="#f1dcb0"/>
+      <path d="M140 26V16" stroke="#c98a3d" stroke-width="3"/><circle cx="140" cy="14" r="4" fill="#ffc94d"/><path d="M118 50q0 -25 22 -25t22 25z" fill="#5fa58d"/><path d="M94 50h92v56H94z" fill="#fff6e3"/><path d="M89 48h102v8H89z" fill="#e8b98a"/><rect x="108" y="58" width="64" height="13" rx="3" fill="#2a7a5f"/><text x="140" y="68" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Andika,sans-serif">MADRASAH</text><path d="M129 106V84q0 -8 11 -8t11 8v22z" fill="#7a94b8"/><path d="M102 80h16v14h-16zM162 80h16v14h-16z" fill="#a9cbe6"/>
+      <path d="M44 134v-14M62 134v-14" stroke="#4d5b75" stroke-width="11"/><path d="M38 142q0 -8 12 -8v8zM56 142q0 -8 12 -8v8z" fill="${GARIS}"/><rect x="18" y="76" width="22" height="40" rx="9" fill="#e2604c"/><rect x="16" y="94" width="13" height="16" rx="5" fill="#c44a38"/>
+      ${badan(52, 72, PUTIH, 52)}<path d="M40 76v32" stroke="#e2604c" stroke-width="6"/>${lengan('M72 88L80 100', PUTIH)}${tangan('M80 102L90 92')}${kepala(53, 52, { peci: true })}`],
+    'membuat-lubang': ['Anak menggali lubang di tanah dengan sekop', `${langit}${matahari(174, 26)}${badan(36, 66, JINGGA, 40)}${tanah(104, true)}${kepala(38, 44)}${lengan('M56 82Q66 88 72 84', JINGGA)}${tangan('M74 82L84 76')}
+      <path d="M82 66L100 104" stroke="#a8703f" stroke-width="7" stroke-linecap="round"/><path d="M75 69l14 -7" stroke="#a8703f" stroke-width="7" stroke-linecap="round"/><path d="M91 103l17 -8q9 14 6 30q-16 -6 -23 -22z" fill="#8796ab"/><path d="M130 104q6 -24 22 -24t24 24z" fill="#8a5c3a"/><circle cx="120" cy="86" r="4" fill="#8a5c3a"/><circle cx="130" cy="74" r="3" fill="#8a5c3a"/>`],
+    'memasukkan-biji': ['Tangan memasukkan biji kacang ke dalam lubang', `${langit}${tanah(86, true)}<path d="M128 86q6 -22 22 -22t24 22z" fill="#8a5c3a"/><path d="M0 14L46 22" stroke="${JINGGA}" stroke-width="34"/><path d="M36 20L74 28" stroke="${KULIT}" stroke-width="26" stroke-linecap="round"/><path d="M70 22q22 2 30 16M72 32q14 4 20 16M66 38q10 4 12 14" fill="none" stroke="${KULIT}" stroke-width="10" stroke-linecap="round"/><path d="M76 34q8 4 12 10" stroke="${BAYANG}" stroke-width="2" fill="none"/>
+      <g transform="translate(104 58) rotate(20)"><path d="M-10 -2C-11 -11 9 -12 11 -2C12 6 5 9 3 4C2 1 -2 1 -3 4C-5 8 -10 6 -10 -2z" fill="#a83b32" stroke="#6f211c" stroke-width="1.6"/><path d="M-6 -5q5 -4 10 -2" stroke="#e08a7e" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(98 80) rotate(-14)"><path d="M-10 -2C-11 -11 9 -12 11 -2C12 6 5 9 3 4C2 1 -2 1 -3 4C-5 8 -10 6 -10 -2z" fill="#a83b32" stroke="#6f211c" stroke-width="1.6"/><path d="M-6 -5q5 -4 10 -2" stroke="#e08a7e" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(92 108) rotate(10)"><path d="M-10 -2C-11 -11 9 -12 11 -2C12 6 5 9 3 4C2 1 -2 1 -3 4C-5 8 -10 6 -10 -2z" fill="#a83b32" stroke="#6f211c" stroke-width="1.6"/><path d="M-6 -5q5 -4 10 -2" stroke="#e08a7e" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(111 107) rotate(-30)"><path d="M-10 -2C-11 -11 9 -12 11 -2C12 6 5 9 3 4C2 1 -2 1 -3 4C-5 8 -10 6 -10 -2z" fill="#a83b32" stroke="#6f211c" stroke-width="1.6"/><path d="M-6 -5q5 -4 10 -2" stroke="#e08a7e" stroke-width="2" fill="none" stroke-linecap="round"/></g><path d="M142 6h50v44h-50z" fill="#fff6e3" stroke="#c9a36a" stroke-width="2.500"/><path d="M142 6h50v8h-50z" fill="#4c9b78"/><text x="167" y="25" font-size="9.500" font-weight="700" fill="#25324b" text-anchor="middle" font-family="Andika,sans-serif">KACANG</text><g transform="translate(156 38) rotate(0)"><path d="M-10 -2C-11 -11 9 -12 11 -2C12 6 5 9 3 4C2 1 -2 1 -3 4C-5 8 -10 6 -10 -2z" fill="#a83b32" stroke="#6f211c" stroke-width="1.6"/><path d="M-6 -5q5 -4 10 -2" stroke="#e08a7e" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(178 38) rotate(160)"><path d="M-10 -2C-11 -11 9 -12 11 -2C12 6 5 9 3 4C2 1 -2 1 -3 4C-5 8 -10 6 -10 -2z" fill="#a83b32" stroke="#6f211c" stroke-width="1.6"/><path d="M-6 -5q5 -4 10 -2" stroke="#e08a7e" stroke-width="2" fill="none" stroke-linecap="round"/></g><path d="M122 46v22M116 62l6 8l6 -8" stroke="${GARIS}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
+    'menyiram': ['Anak menyiram tanah dengan gembor', `${langit}${badan(38, 66, JINGGA, 44)}${tanah(108, false)}<path d="M112 108q8 -17 32 -17t32 17z" fill="#8a5c3a"/>${kepala(38, 44)}
+      <path d="M82 60h36v34H82z" fill="${HIJAU}"/><path d="M116 84L144 58" stroke="${HIJAU}" stroke-width="9"/><path d="M138 50l14 14" stroke="#2f7458" stroke-width="8" stroke-linecap="round"/><path d="M84 62q16 -26 32 0" fill="none" stroke="#2f7458" stroke-width="6"/><path d="M82 72q-16 4 0 18" fill="none" stroke="#2f7458" stroke-width="6"/>${lengan('M56 82L64 82', JINGGA)}${tangan('M68 81L76 80')}${tetes([[152, 66], [162, 70], [146, 74], [156, 82], [168, 84]])}`],
+    'biji-tumbuh': ['Tanaman kecil tumbuh dari tanah', `${langit}${matahari(26, 26)}${badan(168, 72, JINGGA, 40)}${tanah(108, false)}<path d="M62 108q8 -14 32 -14t32 14z" fill="#8a5c3a"/><path d="M94 98V38" stroke="#4f9a4a" stroke-width="7" stroke-linecap="round"/><g fill="#69b35c"><path d="M94 78q-34 4 -38 -20q32 -4 38 20z"/><path d="M94 68q32 2 38 -20q-32 -4 -38 20z"/><path d="M94 48q-24 0 -26 -20q24 0 26 20z"/><path d="M94 44q24 -2 24 -22q-22 2 -24 22z"/></g><path d="M94 96q-8 12 -16 18M94 96v26M94 96q8 12 16 18" stroke="#e9d3b0" stroke-width="3" fill="none" stroke-linecap="round"/>
+      ${lengan('M150 90L142 82', JINGGA)}${tangan('M140 80L134 72')}${kepala(168, 50)}`],
+    'wudu-niat': ['Anak berniat dalam hati sebelum berwudu', `${ubin}${keran(0, 50)}<path d="M20 112h40v9H20z" fill="#8796ab"/>${badan(118, 72, PUTIH, 78)}<path d="M118 84v66" stroke="#d3dce6" stroke-width="2"/>${kepala(118, 46, { mata: 'tutup', peci: true })}${lengan('M98 92Q84 116 98 122', PUTIH)}${lengan('M138 92Q152 116 138 122', PUTIH)}${tangan('M100 122L110 108')}${tangan('M136 122L126 108')}
+      <path d="M118 104c-15 -9 -15 -22 -6 -22q5 0 6 5q1 -5 6 -5c9 0 9 13 -6 22z" fill="#e2604c"/><path d="M96 80l-7 -5M140 80l7 -5" stroke="#ffb400" stroke-width="4" stroke-linecap="round"/>`],
+    'wudu-muka': ['Anak membasuh muka dengan air', `${ubin}${keran(0, 36)}${alir(40, 58, 78)}<path d="M20 136h42v10H20z" fill="#8796ab"/><circle cx="122" cy="62" r="50" fill="#ffd866" opacity=".75"/>${badan(122, 100, PUTIH, 50)}<g transform="translate(122 62) scale(1.35) translate(-122 -62)">${kepala(122, 62, { mata: 'tutup' })}</g>
+      ${lengan('M96 142Q78 124 86 102', PUTIH)}${lengan('M148 142Q166 124 158 102', PUTIH)}${tangan('M86 98Q84 86 92 76')}${tangan('M158 98Q160 86 152 76')}<path d="M92 74l4 -11M96 76l7 -9M152 74l-4 -11M148 76l-7 -9" stroke="${KULIT}" stroke-width="7" stroke-linecap="round"/>${tetes([[108, 36], [134, 34], [122, 50], [108, 88], [136, 88], [122, 94], [76, 60], [168, 60]])}`],
+    'wudu-tangan': ['Tangan dibasuh air sampai siku', `${ubin}${keran(62, 12)}<path d="M52 72Q96 58 150 94" fill="none" stroke="#ffd866" stroke-width="50" stroke-linecap="round" opacity=".8"/><path d="M200 78L150 94" stroke="#fff" stroke-width="40"/><path d="M168 66l10 34" stroke="#d3dce6" stroke-width="5"/><path d="M58 72Q98 62 152 92" fill="none" stroke="${KULIT}" stroke-width="28" stroke-linecap="round"/><path d="M58 66L26 60M54 74L18 76M56 82L24 92M66 62L50 46" stroke="${KULIT}" stroke-width="9.5" stroke-linecap="round"/><circle cx="154" cy="96" r="5" fill="none" stroke="${BAYANG}" stroke-width="3"/>
+      ${alir(102, 32, 28)}<path d="M84 64q18 -10 38 6" stroke="#5bb0e6" stroke-width="7" fill="none" stroke-linecap="round"/>${tetes([[70, 92], [88, 98], [106, 100], [124, 110], [78, 116], [100, 120], [140, 118]])}`],
+    'wudu-kepala': ['Anak mengusap sebagian kepala dengan tangan basah', `${ubin}<path d="M58 54Q60 6 104 6T150 54" fill="#ffd866" opacity=".85"/>${badan(104, 104, PUTIH, 46)}<g transform="translate(104 68) scale(1.4) translate(-104 -68)">${kepala(104, 68)}</g>
+      ${lengan('M128 138Q172 122 166 82', PUTIH)}${tangan('M165 76Q160 46 134 34')}<path d="M136 38L112 28M138 34L116 20M140 44L116 38" stroke="${KULIT}" stroke-width="8" stroke-linecap="round"/>${tetes([[84, 12], [98, 8], [72, 26], [148, 14], [160, 28]])}<path d="M66 20q12 -14 30 -14" fill="none" stroke="${GARIS}" stroke-width="4" stroke-linecap="round"/><path d="M68 9l-3 13l13 -2" fill="none" stroke="${GARIS}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`],
+    'wudu-kaki': ['Kaki dibasuh air sampai mata kaki', `${ubin}${keran(24, 14)}<path d="M0 134h200v16H0z" fill="#b9cddd"/><path d="M136 82Q132 118 60 118" fill="none" stroke="#ffd866" stroke-width="54" stroke-linecap="round" opacity=".8"/><path d="M118 0h46v46h-46z" fill="#4d5b75"/><path d="M116 42h50v10h-50z" fill="#3b475d"/>
+      <path d="M124 52h34v52q4 26 -16 28H48q-18 -2 -14 -16q6 -10 40 -14q44 -8 50 -30z" fill="${KULIT}"/><g fill="${KULIT}" stroke="${BAYANG}" stroke-width="2"><circle cx="37" cy="120" r="9"/><circle cx="49" cy="113" r="6"/><circle cx="59" cy="109" r="5.5"/><circle cx="69" cy="106" r="5"/></g><circle cx="142" cy="98" r="6" fill="none" stroke="${BAYANG}" stroke-width="3"/>
+      ${alir(64, 34, 64)}<path d="M44 110q18 -14 50 -10" stroke="#5bb0e6" stroke-width="7" fill="none" stroke-linecap="round"/>${tetes([[90, 74], [104, 82], [40, 86], [28, 96], [150, 108], [112, 112]])}`]
+  };
+})();
+
+const amankan = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const huruf = s => (window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('id').segment(s)].map(x => x.segment) : [...s]);
+/** Benda sebanyak n, disusun lima-lima supaya mudah dihitung. */
+const susun = (benda, n, lajur = 5) => `<span class="lima" style="--n:${Math.min(lajur, n)}">${`<i>${amankan(benda)}</i>`.repeat(n)}</span>`;
+
+/** Isi kolom Gambar: gambar bawaan (gambar:nama), tautan https, atau emoji. */
+function rupa(g) {
+  const s = String(g || '').trim();
+  const bawaan = /^gambar:([\w-]+)$/.exec(s);
+  if (bawaan) {
+    const a = Object.hasOwn(ADEGAN, bawaan[1]) && ADEGAN[bawaan[1]];
+    return a ? `<svg class="adegan" viewBox="0 0 200 150" role="img" aria-label="${a[0]}">${a[1]}</svg>` : '';
+  }
+  if (/^https:/i.test(s)) {
+    // Tautan berbagi Google Drive diubah menjadi alamat gambar.
+    const m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]{20,})/.exec(s);
+    return `<img src="${amankan(m ? 'https:' + '//drive.google.com/thumbnail?id=' + m[1] + '&sz=w600' : s)}" alt="" referrerpolicy="no-referrer">`;
+  }
+  // Benda yang dihitung, misalnya 🍎🍎🍎 + 🍎🍎.
+  const grup = s.split('+').map(x => huruf(x.trim()));
+  const samaSemua = grup.every(x => x.length && x[0].codePointAt(0) > 8000 && x.every(y => y === x[0]));
+  if (samaSemua && (grup.length > 1 || grup[0].length > 1)) return `<span class="hitung">${grup.map(x => susun(x[0], x.length)).join('<b>+</b>')}</span>`;
+  return amankan(s);
+}
+// ---------- sambungan ke code.gs ----------
+// Dari GitHub Pages, permintaan dikirim ke tautan /exec di baris 6. Di dalam Apps Script, langsung ke code.gs.
+const DI_GOOGLE = typeof google !== 'undefined' && !!google.script;
+const ALAMAT_MURID = DI_GOOGLE ? '' : location.href.split(/[?#]/)[0];
+const GURU = 'Untuk guru: ';
+async function panggil(nama, ...isi) {
+  if (DI_GOOGLE) return new Promise((ok, gagal) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => gagal(new Error(e && e.message ? e.message.replace(/^Error: /, '') : 'Belum tersambung. Periksa internet.')))[nama](...isi));
+  const alamat = TAUTAN_API.trim();
+  if (!alamat) throw new Error(GURU + 'tempel tautan /exec dari Apps Script di baris 6 berkas index.html, di antara dua tanda kutip, lalu simpan di GitHub.');
+  if (!/^https:\/\/script\.google\.com\/\S+\/exec$/.test(alamat)) throw new Error(GURU + 'tautan di baris 6 berkas index.html belum tepat. Tautan harus diawali https:/' + '/script.google.com/ dan diakhiri /exec.');
+  let jawab;
+  const batas = new AbortController(), habis = setTimeout(() => batas.abort(), 60000);
+  try {
+    // Jenis text/plain membuat browser tidak meminta izin awal, yang tidak dilayani Apps Script.
+    const r = await fetch(alamat, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ nama, isi }), signal: batas.signal });
+    jawab = await r.json();
+  } catch (_) {
+    throw new Error('Belum tersambung. Periksa internet, lalu coba lagi. ' + GURU + 'bila baru dipasang, pastikan Deploy memakai versi terbaru code.gs dan Who has access berisi Anyone.');
+  } finally { clearTimeout(habis); }
+  if (!jawab || !jawab.ok) {
+    const p = jawab && jawab.pesan || 'Belum tersambung. Coba lagi sebentar.';
+    throw new Error(p === 'Permintaan tidak dikenal.' ? 'code.gs yang terpasang masih versi lama. Ganti isinya dengan yang baru, lalu Deploy sebagai versi baru.' : p);
+  }
+  return jawab.hasil;
+}
+
+// Rekaman suara Indonesia. Tanpa berkas ini, aplikasi tetap berjalan dengan suara perangkat.
+{
+  const s = document.createElement('script');
+  s.src = 'suara.js';
+  s.onload = () => window.dispatchEvent(new Event('rekamansiap'));
+  document.head.append(s);
+}
+
+// ---------- halaman murid ----------
+function halamanMurid() {
+const app = document.getElementById('app');
+const atur = { kode: '', nama: '', tingkat: 1, suara: false, fokus: false, menit: 5, aplikasi: [], kemajuan: {}, hariIni: '' };
+const GERAK = ['Berdiri, lalu angkat kedua tangan ke atas.', 'Putar bahu ke belakang lima kali.', 'Jalan di tempat sampai hitungan dua puluh.', 'Tarik napas pelan, lalu embuskan pelan.'];
+const TINGKAT = { 1: 'Dengan contoh', 2: 'Dengan petunjuk', 3: 'Mandiri' };
+const WARNA_KATA = ['#fff0c2', '#dcebfb', '#fbdfe6', '#d8f0dd', '#ffe2d1', '#e6e1f7'];
+let data = null, M = null, detak = 0, suaraId = null, giliranLayar = 0, tema = '';
+
+const KEGIATAN = [
+  ['Belajar', 'belajar', [
+    ['elkpd', IKON.elkpd, 'Kerjakan LKPD', 'Soal dengan contoh dan petunjuk', () => pilihPaket('elkpd')],
+    ['kartu', IKON.kartu, 'Kartu Ulang', 'Kartu yang sulit muncul lagi', () => pilihKartu()],
+    ['bacaan', IKON.bacaan, 'Bacaan Mudah', 'Baca kalimat pendek, lalu jawab', () => pilihBacaan()]]],
+  ['Bicara', 'bicara', [
+    ['papan', IKON.papan, 'Papan Bicara', 'Pilih gambar untuk berbicara', () => papan()],
+    ['tirukan', IKON.tirukan, 'Dengar dan Tirukan', 'Dengar kata, lalu giliranmu', () => pilihTirukan()],
+    ['cerita', IKON.cerita, 'Cerita Bergambar', 'Urutkan gambar, lalu bercerita', () => pilihCerita()]]],
+  ['Fokus', 'fokusan', [
+    ['jadwal', IKON.jadwal, 'Jadwal Fokus', 'Satu langkah, satu waktu', () => pilihJadwal()],
+    ['misi', IKON.misi, 'Misi Pendek', 'Sedikit soal, lalu jeda gerak', () => pilihPaket('misi')]]]
+];
+
+const PEMANDANGAN = `<svg viewBox="0 0 1200 270" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <circle cx="1156" cy="50" r="25" fill="#ffe3a3"/><path d="M600 66a18 18 0 0134-8 15 15 0 0125 8zM800 58a16 16 0 0131-7 14 14 0 0123 7z" fill="#fff"/>
+  <path d="M0 200q180-60 390-14t420-22q200-50 390 10v96H0z" fill="#b5dcc5"/>
+  <g transform="translate(905 108)"><path d="M58 0v-14" stroke="#c98a3d" stroke-width="4"/><circle cx="58" cy="-17" r="5" fill="#ffd27a"/><path d="M30 34q0-34 28-34t28 34z" fill="#5fa58d"/><path d="M0 34h116v70H0z" fill="#fff6e3"/><path d="M-6 30h128v9H-6z" fill="#e8b98a"/><path d="M46 104V72a12 12 0 0124 0v32z" fill="#7a94b8"/><path d="M12 76V60a9 9 0 0118 0v16zM86 76V60a9 9 0 0118 0v16z" fill="#a9cbe6"/></g>
+  <path d="M0 236q220-46 470-16t400-6q180-20 330 12v44H0z" fill="#93c9a8"/>
+  <path d="M760 210v24M760 186c-22 0-26 30 0 30s22-30 0-30zM300 214v22M300 188c-24 0-28 32 0 32s24-32 0-32z" fill="#5fa58d" stroke="#5fa58d" stroke-width="5"/></svg>`;
+
+// ---------- alat bantu ----------
+const aman = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const rapi = s => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
+const cari = s => app.querySelector(s);
+const unik = a => [...new Set(a)];
+const acak = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const baris = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+const urut = a => [...a].sort((x, y) => Number(x.Urutan) - Number(y.Urutan));
+const jam = d => Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
+const detikSejak = t => Math.round((Date.now() - t) / 1000);
+
+const gambar = rupa;
+
+function tampil(html, polos) {
+  clearInterval(detak);
+  giliranLayar++;
+  if (app.isConnected) document.body.className = tema + (polos ? ' polos' : '');
+  app.innerHTML = html;
+  window.scrollTo(0, 0);
+  const h = cari('h1,h2');
+  if (h) { h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
+}
+// Oyen menyampaikan umpan balik. Pada layar polos ia tidak tampil supaya perhatian murid tidak terpecah.
+function kabari(teks, suasana) {
+  const kabar = cari('.kabar'), lama = cari('.teman .kucing');
+  kabar.textContent = teks;
+  if (lama) lama.remove();
+  if (!document.body.classList.contains('polos')) kabar.insertAdjacentHTML('beforebegin', kucing(suasana));
+}
+function munculkanLanjut() { const b = cari('#lanjut'); b.hidden = false; b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); }
+function klik(pilih, fn) { app.querySelectorAll(pilih).forEach(b => b.addEventListener('click', () => fn(b))); }
+
+// Hitung mundur memakai jam perangkat, jadi tetap tepat saat layar sempat mati.
+function hitung(detik, tiap, habis) {
+  clearInterval(detak);
+  const akhir = Date.now() + detik * 1000;
+  const cek = () => {
+    const sisa = Math.max(0, Math.ceil((akhir - Date.now()) / 1000));
+    tiap(sisa, sisa / detik * 100);
+    if (!sisa) { clearInterval(detak); if (habis) habis(); }
+  };
+  detak = setInterval(cek, 500);
+  cek();
+}
+const lingkaran = (d, p) => { cari('#sisa').textContent = jam(d); cari('.jam').style.setProperty('--p', p + '%'); };
+
+// ---------- suara ----------
+// Kalimat bawaan memakai rekaman bahasa Indonesia dari suara.js. Kalimat buatan guru memakai suara Indonesia di perangkat.
+// Tiap pilihan: nama, kecepatan rekaman, kecepatan suara perangkat.
+const LAJU = { 'sangat-pelan': ['Sangat pelan', 0.8, 0.5], pelan: ['Pelan', 1, 0.65], biasa: ['Biasa', 1.2, 0.85] };
+let laju = 'pelan', giliranUcap = 0, perluSuara = [];
+try { laju = localStorage.getItem('tb:laju') || laju; } catch (_) { /* penyimpanan tertutup */ }
+if (!Object.hasOwn(LAJU, laju)) laju = 'pelan';
+function aturLaju(l) { laju = l; try { localStorage.setItem('tb:laju', l); } catch (_) { /* cukup di memori */ } }
+
+const pemutar = new Audio(); // Satu pemutar saja, karena HP hanya mengizinkan pemutar yang pernah disentuh murid.
+const kunciSuara = t => (String(t).toLowerCase().match(/[0-9a-zà-ÿ]+/g) || []).join(' ');
+const rekaman = t => { const r = window.REKAMAN_TB, k = kunciSuara(t); return r && Object.hasOwn(r, k) ? 'data:audio/mpeg;base64,' + r[k] : ''; };
+// Rekaman dicari untuk seluruh teks, lalu untuk tiap kalimatnya.
+const pecah = t => (rekaman(t) ? [t] : (String(t).match(/.+?(?:[.!?](?=\s)|$)/g) || [])).filter(x => /[0-9a-zà-ÿ\u0600-\u06ff]/i.test(x));
+
+function cariSuara() {
+  if (window.speechSynthesis) {
+    const mutu = v => (/natural|online/i.test(v.name) ? 0 : /google/i.test(v.name) ? 1 : 2);
+    suaraId = speechSynthesis.getVoices().filter(v => /^(id|in)([-_]|$)/i.test(v.lang)).sort((a, b) => mutu(a) - mutu(b))[0] || null;
+  }
+  const lama = cari('.peringatan');
+  if (lama) lama.outerHTML = catatanSuara(perluSuara);
+}
+// Tanpa suara Indonesia, browser membaca dengan logat asing, jadi lebih baik diam. Daftar kosong berarti belum diketahui.
+const suaraPerangkat = () => !!window.speechSynthesis && (!!suaraId || !speechSynthesis.getVoices().length);
+const adaBunyi = t => suaraPerangkat() || pecah(t).every(rekaman);
+
+function diam() {
+  giliranUcap++;
+  pemutar.pause();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+/** Membunyikan satu teks atau daftar teks secara berurutan. kali = pengali kecepatan. */
+function ucap(teks, selesai, kali = 1) {
+  diam();
+  const ini = giliranUcap, bagian = [].concat(teks).flatMap(pecah);
+  if (!bagian.some(adaBunyi)) {
+    const c = cari('.kabar');
+    if (bagian.length && c && !c.textContent) c.textContent = 'Suara bahasa Indonesia belum ada di perangkat ini. Guru membacakannya.';
+  }
+  let i = 0;
+  const berikut = () => {
+    if (ini !== giliranUcap) return;
+    if (i >= bagian.length) { if (selesai) selesai({ type: 'end' }); return; }
+    const b = bagian[i++], sumber = rekaman(b);
+    let sudah = false;
+    const lanjut = () => { if (!sudah) { sudah = true; berikut(); } };
+    if (sumber) {
+      pemutar.onended = lanjut;
+      pemutar.onerror = () => { if (!sudah) { sudah = true; bacaPerangkat(b, kali, berikut); } };
+      pemutar.src = sumber;
+      pemutar.preservesPitch = true;
+      pemutar.playbackRate = pemutar.defaultPlaybackRate = LAJU[laju][1] * kali;
+      const janji = pemutar.play();
+      if (janji) janji.catch(e => { if (e && e.name === 'NotAllowedError') lanjut(); });
+    } else bacaPerangkat(b, kali, lanjut);
+  };
+  berikut();
+}
+function bacaPerangkat(teks, kali, lanjut) {
+  if (!suaraPerangkat()) return lanjut();
+  const u = new SpeechSynthesisUtterance(teks.trim());
+  u.lang = 'id-ID';
+  u.rate = LAJU[laju][2] * kali;
+  if (suaraId) u.voice = suaraId;
+  u.onend = u.onerror = lanjut;
+  bacaPerangkat.kini = u; // Dipegang supaya tidak dibuang browser sebelum selesai bicara.
+  speechSynthesis.speak(u);
+}
+const bacaan = s => s.replace(/\+/g, ' tambah ').replace(/×/g, ' kali ').replace(/=\s*\?/g, ' sama dengan berapa?').replace(/…/g, ' apa?');
+/** Peringatan hanya tampil bila ada teks tanpa rekaman dan perangkat tidak punya suara Indonesia. */
+function catatanSuara(daftar) {
+  perluSuara = daftar;
+  if (daftar.every(adaBunyi)) return '<div class="peringatan" hidden></div>';
+  return `<div class="peringatan">Sebagian kata belum dapat dibunyikan, karena perangkat ini belum punya suara bahasa Indonesia. Guru membacakannya.
+    <details><summary>Cara memunculkan suara Indonesia</summary>Di laptop, buka halaman ini dengan Microsoft Edge atau Google Chrome sambil tersambung ke internet. Di HP Android, buka Setelan, cari "Text-to-speech", lalu unduh suara bahasa Indonesia.</details></div>`;
+}
+
+const PANAH = '<svg class="panah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
+/** Suku kata membantu murid menirukan kata yang panjang atau berkonsonan rangkap. */
+function sukuKata(kata) {
+  const V = 'aiueo', potong = k => {
+    if (!/^[a-z]+$/i.test(k)) return [k];
+    // Tiap bunyi menjadi satu satuan: ng, ny, sy, kh, dan diftong di akhir kata.
+    const bunyi = k.match(/ng|ny|sy|kh|./gi), vokal = b => V.includes(b[0].toLowerCase());
+    const n = bunyi.length;
+    if (n > 3 && /^(ai|au|oi)$/i.test(bunyi[n - 2] + bunyi[n - 1]) && bunyi.slice(0, n - 2).some(vokal)) bunyi.splice(n - 2, 2, bunyi[n - 2] + bunyi[n - 1]);
+    const inti = bunyi.map((b, i) => vokal(b) ? i : -1).filter(i => i >= 0), hasil = [];
+    let awal = 0;
+    inti.slice(0, -1).forEach((v, i) => {
+      const jarak = inti[i + 1] - v - 1;
+      const batas = jarak <= 1 ? v + 1 : v + 2;
+      hasil.push(bunyi.slice(awal, batas).join(''));
+      awal = batas;
+    });
+    return [...hasil, bunyi.slice(awal).join('')];
+  };
+  return kata.split(' ').map(k => potong(k).join('-')).join(' ');
+}
+
+const kepala = '<div class="baris"><button id="pulang"><span aria-hidden="true">←</span> Kembali</button></div>';
+const pasangPulang = (ke = depan) => klik('#pulang', () => { diam(); ke(); });
+function daftarPilihan(judul, teks, nama, buka) {
+  tampil(kepala + `<div class="kartu"><h2>${judul}</h2>${teks ? `<p>${teks}</p>` : ''}${nama.length ? `<div class="pilih">${nama.map((n, i) => `<button data-i="${i}">${aman(n)}</button>`).join('')}</div>` : '<p>Belum ada materi. Minta guru menerbitkan materi dulu.</p>'}</div>`);
+  pasangPulang();
+  klik('[data-i]', b => buka(nama[b.dataset.i]));
+}
+
+// ---------- halaman depan ----------
+function depan() {
+  tema = '';
+  const boleh = k => data.aplikasi.includes(k) && (!atur.aplikasi.length || atur.aplikasi.includes(k));
+  const terkunci = !atur.kode && !data.tanpaKode;
+  const kelompok = KEGIATAN.map(([nama, kelas, isi]) => [nama, kelas, isi.filter(k => boleh(k[0]))]).filter(k => k[2].length);
+  const formKode = `<form id="fKode" class="baris"><label for="kode">Kode murid</label><input id="kode" autocomplete="off" autocapitalize="characters" maxlength="20" value="${aman(atur.kode)}"><button class="${atur.kode ? '' : 'utama'}">Masuk</button>${atur.kode ? '<button type="button" id="keluar">Ganti murid</button>' : ''}</form><p id="kabarKode" class="kecil" role="status" style="margin:8px 0 0"></p>`;
+  tampil(`<div class="sampul">${PEMANDANGAN}${kucing()}${atur.kode ? '' : '<button id="guru">Untuk guru</button>'}<h1>Teman Belajar</h1>
+  <p>${atur.nama ? 'Halo, ' + aman(atur.nama) + '! ' : ''}${terkunci ? 'Masukkan kode dari guru untuk mulai.' : 'Hari ini mau belajar apa?'}</p></div>
+  ${atur.kode ? '' : `<div class="kartu">${formKode}</div>`}
+  ${terkunci ? '' : kelompok.map(([nama, kelas, isi]) => `<div class="${kelas}"><h3 class="kelompok">${nama}</h3><div class="menu">${isi.map(([k, g, n, t]) => `<button data-ke="${k}"><span class="gb">${g}</span><b>${n}</b><small>${t}</small></button>`).join('')}</div></div>`).join('') || '<div class="kartu"><p>Belum ada kegiatan yang dinyalakan guru.</p></div>'}
+  ${atur.kode ? `<div class="kartu">${formKode}</div>` : ''}
+  ${terkunci ? '' : `<details class="kartu"><summary>Bantuan belajar</summary>
+    <div class="isian"><label for="tingkat">Tingkat bantuan</label><select id="tingkat">${[1, 2, 3].map(t => `<option value="${t}" ${t === atur.tingkat ? 'selected' : ''}>${TINGKAT[t]}</option>`).join('')}</select></div>
+    <div class="isian"><label for="suara">Bacakan otomatis</label><input type="checkbox" id="suara" ${atur.suara ? 'checked' : ''}></div>
+    <div class="isian"><label for="laju">Kecepatan suara</label><select id="laju">${Object.keys(LAJU).map(l => `<option value="${l}" ${l === laju ? 'selected' : ''}>${LAJU[l][0]}</option>`).join('')}</select></div>
+    <div class="isian"><label for="fokus">Mode fokus: layar polos, timer, dan jeda gerak</label><input type="checkbox" id="fokus" ${atur.fokus ? 'checked' : ''}></div>
+    <div class="isian"><label for="menit">Lama belajar sebelum jeda</label><select id="menit">${unik([1, 3, 5, 8, 10, 15, atur.menit]).sort((a, b) => a - b).map(m => `<option value="${m}" ${m === atur.menit ? 'selected' : ''}>${m} menit</option>`).join('')}</select></div></details>`}`);
+  KEGIATAN.forEach(k => k[2].forEach(([kunci, , , , buka]) => klik(`[data-ke=${kunci}]`, () => { tema = k[1]; buka(); })));
+  const ubah = (id, fn) => { if (cari(id)) cari(id).onchange = e => fn(e.target); };
+  ubah('#tingkat', e => { atur.tingkat = +e.value; });
+  ubah('#menit', e => { atur.menit = +e.value; });
+  ubah('#laju', e => { aturLaju(e.value); ucap('Suaranya seperti ini.'); });
+  ubah('#suara', e => { atur.suara = e.checked; });
+  ubah('#fokus', e => { atur.fokus = e.checked; });
+  klik('#guru', keGuru);
+  klik('#keluar', () => { Object.assign(atur, { kode: '', nama: '', tingkat: 1, suara: false, fokus: false, menit: 5, aplikasi: [], kemajuan: {} }); depan(); });
+  cari('#fKode').onsubmit = async e => {
+    e.preventDefault();
+    const kode = cari('#kode').value.trim(), kabar = cari('#kabarKode');
+    if (!kode) { kabar.textContent = 'Tulis kode dulu.'; return; }
+    kabar.textContent = 'Mencari kode…';
+    try {
+      const m = await panggil('masuk', kode);
+      if (!kabar.isConnected) return;
+      if (!m) { kabar.textContent = 'Kode itu belum ada. Periksa lagi, atau tanya guru.'; return; }
+      Object.assign(atur, m, { nama: m.panggilan });
+      depan();
+    } catch (_) { if (kabar.isConnected) kabar.textContent = 'Belum tersambung. Periksa internet, lalu coba lagi.'; }
+  };
+}
+
+// ---------- halaman selesai, dipakai semua kegiatan ----------
+function akhir({ judul, pesan, tombol, catatan = [], hasil, kirimLain }) {
+  tampil(`<div class="kartu besar">${kucing('senang')}<h2>${judul}</h2><p>${pesan}</p>
+    <div class="baris">${tombol.map(([n], i) => `<button data-t="${i}" class="${i ? '' : 'utama'}">${aman(n)}</button>`).join('')}<button id="pulang">Ke halaman depan</button></div></div>
+    <div class="kartu"><h2 style="font-size:22px">Catatan untuk guru</h2><p id="simpan" class="kecil" role="status"></p><button id="ulang" hidden>Kirim lagi</button>
+    <dl>${catatan.map(([a, b]) => `<dt>${aman(a)}</dt><dd>${aman(b)}</dd>`).join('')}</dl></div>`);
+  pasangPulang();
+  klik('[data-t]', b => { diam(); tombol[b.dataset.t][1](); });
+  const status = cari('#simpan'), ulang = cari('#ulang');
+  let sudahHasil = false, sudahLain = !kirimLain;
+  async function kirim() {
+    status.textContent = 'Menyimpan…'; ulang.hidden = true;
+    try {
+      if (!sudahLain) { await kirimLain(); sudahLain = true; }
+      if (!sudahHasil) { await panggil('simpanHasil', { kode: atur.kode, ...hasil }); sudahHasil = true; }
+      status.textContent = 'Tersimpan. Guru dapat melihatnya di dashboard.';
+    } catch (e) {
+      status.textContent = 'Belum tersimpan. ' + (e && /kode/i.test(e.message || '') ? e.message : 'Periksa internet, lalu kirim lagi.');
+      ulang.hidden = false;
+    }
+  }
+  ulang.onclick = kirim;
+  kirim();
+}
+
+// ---------- mesin soal: E-LKPD, Misi Pendek, dan Bacaan Mudah ----------
+const WUDU = { niat: 'niat', muka: 'muka', wajah: 'muka', tangan: 'tangan', 'tangan sampai siku': 'tangan', kepala: 'kepala', 'sebagian kepala': 'kepala', kaki: 'kaki', 'kaki sampai mata kaki': 'kaki' };
+/** Gambar di dalam pilihan jawaban: jumlah benda untuk angka, dan gambar anggota wudu. */
+function gambarPilihan(s, pilihan) {
+  if (/wud[hu]/i.test(s.Paket || '') && pilihan.every(p => Object.hasOwn(WUDU, rapi(p)))) return pilihan.map(p => rupa('gambar:wudu-' + WUDU[rapi(p)]));
+  if (+s.Tingkat <= 2 && pilihan.every(p => /^\d+$/.test(p) && +p >= 1 && +p <= 20)) {
+    const [benda] = huruf(String(s.Gambar || ''));
+    return pilihan.map(p => susun(benda && benda.codePointAt(0) > 8000 ? benda : '🔵', +p));
+  }
+  return [];
+}
+/** Contoh berupa penjumlahan kecil, misalnya "2 + 1. Hitung semua …", ditambah gambar bendanya. */
+function gambarContoh(contoh) {
+  const m = /^(\d+) \+ (\d+)\b/.exec(contoh);
+  return m && +m[1] && +m[2] && +m[1] + +m[2] <= 20 ? `<div class="gambarcontoh">${rupa('🍎'.repeat(m[1]) + ' + ' + '🍎'.repeat(m[2]))}</div>` : '';
+}
+const tombolDengar = t => (/[0-9a-z]/i.test(t) ? `<button class="dengar" data-suara="${aman(t)}" aria-label="Dengarkan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.500 9.500zM16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/></svg></button>` : '');
+function jalankan({ soal, polos, pakaiWaktu, pulang, selesai, teks = [] }) {
+  const k = { no: 0, benar: 0, petunjuk: 0, percobaan: 0, jeda: 0, awal: Date.now(), batas: Date.now() + atur.menit * 60000 };
+  const lanjut = () => {
+    if (++k.no >= soal.length) return selesai({ ...k, jumlah: soal.length, detik: detikSejak(k.awal) });
+    if (pakaiWaktu && Date.now() >= k.batas) { k.jeda++; return jeda(() => { k.batas = Date.now() + atur.menit * 60000; layarSoal(); }); }
+    layarSoal();
+  };
+  function layarSoal() {
+    const s = soal[k.no];
+    const pilihan = acak(String(s.Pilihan || '').split('|').map(x => x.trim()).filter(Boolean));
+    const gambarJawab = gambarPilihan(s, pilihan);
+    const petunjuk = [s['Petunjuk 1'], s['Petunjuk 2']].filter(Boolean);
+    let salah = 0, bantuan = 0, usai = false;
+    tampil(kepala + `<div class="kartu">
+      ${pakaiWaktu ? '<div class="waktu"><div class="jam"></div><span id="sisa"></span></div>' : ''}
+      <p>Soal ${k.no + 1} dari ${soal.length}</p><div class="titik">${soal.map((_, i) => `<i class="${i <= k.no ? 'isi' : ''}"></i>`).join('')}</div>
+      ${s.Contoh ? `<div class="contoh dengaran"><div><b>Contoh:</b> ${aman(s.Contoh)}${gambarContoh(s.Contoh)}</div>${tombolDengar(s.Contoh)}</div>` : ''}
+      ${s.Gambar ? `<div class="gbr">${gambar(s.Gambar)}</div>` : ''}
+      <h2 class="tanya">${aman(s.Pertanyaan)}</h2>
+      ${teks.length ? `<details class="contoh"><summary>Lihat bacaan lagi</summary>${teks.map(x => `<div>${aman(x)}</div>`).join('')}</details>` : ''}
+      ${pilihan.length ? `<p class="ajak">Pilih jawabanmu:</p><div class="pilih ${gambarJawab.length ? 'berisi' : pilihan.every(p => p.length <= 6) ? 'ringkas' : ''}">${pilihan.map((p, i) => `<button data-j="${i}">${gambarJawab[i] ? `<span class="isyarat">${gambarJawab[i]}</span>` : ''}<span class="kata">${aman(p)}</span></button>`).join('')}</div>`
+        : '<form id="fJawab" class="baris"><label for="jawab">Jawabanku</label><input id="jawab" autocomplete="off"><button class="utama">Periksa</button></form>'}
+      <div class="teman"><p class="kabar" role="status"></p></div><div class="bantu" hidden></div>
+      <div class="baris"><button id="baca">Bacakan</button>${petunjuk.length ? '<button id="tolong">Beri petunjuk</button>' : ''}</div>
+      <div class="maju"><button id="lanjut" class="utama" hidden>Lanjut ${PANAH}</button></div></div>`, polos);
+    pasangPulang(pulang);
+    const kabar = cari('.kabar'), isian = cari('#jawab');
+    if (isian && /^\d+$/.test(s.Jawaban)) isian.inputMode = 'numeric';
+
+    function beriBantuan(diminta) {
+      if (bantuan >= petunjuk.length) return;
+      bantuan++; k.petunjuk++;
+      cari('.bantu').hidden = false;
+      cari('.bantu').innerHTML = petunjuk.slice(0, bantuan).map(x => `<div class="dengaran"><div>${rupa(x)}</div>${tombolDengar(x)}</div>`).join('');
+      klik('.bantu [data-suara]', b => ucap(bacaan(b.dataset.suara)));
+      if (bantuan >= petunjuk.length) cari('#tolong').hidden = true;
+      cari('.bantu').scrollIntoView({ block: 'nearest' });
+      if ((atur.suara || diminta) && /[0-9a-z]/i.test(petunjuk[bantuan - 1])) ucap(bacaan(petunjuk[bantuan - 1]));
+    }
+    function periksa(jawab, tombol) {
+      if (usai || !String(jawab).trim()) return;
+      k.percobaan++;
+      const betul = rapi(jawab) === rapi(s.Jawaban);
+      if (betul || salah >= 2 || (pilihan.length && salah >= pilihan.length - 2)) {
+        usai = true;
+        if (betul && !salah && !bantuan) k.benar++;
+        kabari(betul ? (salah ? 'Benar! Kamu tidak menyerah.' : 'Benar! Kamu berhasil.') : 'Jawabannya: ' + s.Jawaban + '. Nanti kita latihan lagi.', betul ? 'senang' : 'biasa');
+        app.querySelectorAll('[data-j]').forEach(b => { b.disabled = true; if (rapi(pilihan[b.dataset.j]) === rapi(s.Jawaban)) b.classList.add('benar'); });
+        if (isian) { isian.disabled = true; cari('#fJawab button').disabled = true; }
+        if (cari('#tolong')) cari('#tolong').hidden = true;
+        munculkanLanjut();
+        if (atur.suara) ucap(betul ? kabar.textContent : ['Jawabannya', s.Jawaban, 'Nanti kita latihan lagi.']);
+        return;
+      }
+      salah++;
+      if (tombol) { tombol.classList.add('coba'); tombol.disabled = true; }
+      kabari(bantuan < petunjuk.length ? 'Belum tepat. Lihat petunjuk, lalu coba lagi.' : 'Belum tepat. Coba lagi pelan-pelan.');
+      beriBantuan();
+    }
+    klik('[data-j]', b => periksa(pilihan[b.dataset.j], b));
+    if (isian) cari('#fJawab').onsubmit = e => { e.preventDefault(); periksa(isian.value); };
+    klik('#tolong', () => beriBantuan(true));
+    klik('.contoh [data-suara]', b => ucap(bacaan(b.dataset.suara)));
+    const bacakan = () => ucap([bacaan(s.Pertanyaan), ...(pilihan.length ? ['Pilihannya', ...pilihan.flatMap((p, i) => (i ? ['atau', p] : [p]))] : [])]);
+    klik('#baca', bacakan);
+    if (atur.suara) bacakan();
+    klik('#lanjut', () => { diam(); lanjut(); });
+    if (pakaiWaktu) {
+      const penuh = atur.menit * 60, sisa = Math.max(0, (k.batas - Date.now()) / 1000);
+      const lihat = d => { cari('#sisa').textContent = d ? jam(d) : 'Selesaikan soal ini, lalu jeda.'; cari('.jam').style.setProperty('--p', d / penuh * 100 + '%'); };
+      if (sisa) hitung(sisa, lihat); else lihat(0);
+    }
+  }
+  layarSoal();
+}
+function jeda(terus, tombolLain) {
+  const gerak = acak(GERAK)[0];
+  tampil(`<div class="kartu besar">${kucing('gerak')}<h2>Waktunya jeda</h2><div class="jam"></div><p id="sisa"></p><p class="tanya">${gerak}</p><div class="baris"><button id="siap" class="utama">Aku siap lanjut</button>${tombolLain ? `<button id="lain">${tombolLain[0]}</button>` : ''}</div></div>`, true);
+  if (atur.suara) ucap(gerak);
+  klik('#siap', () => { diam(); terus(); });
+  if (tombolLain) klik('#lain', () => { diam(); tombolLain[1](); });
+  hitung(60, lingkaran, () => { cari('#sisa').textContent = 'Jeda selesai.'; });
+}
+
+// ---------- 1. E-LKPD Bertingkat ----------
+function pilihPaket(aplikasi) {
+  const nama = unik(M.Soal.map(s => s.Paket));
+  if (aplikasi === 'misi') return daftarPilihan('Pilih misi', `Satu misi berisi ${data.soalPerMisi} soal. Setelah itu ada jeda gerak.`, nama, n => misi(n));
+  daftarPilihan('Pilih pelajaran', 'Bantuan: ' + TINGKAT[atur.tingkat].toLowerCase(), nama, n => elkpd(n, atur.tingkat));
+}
+const soalDari = (paket, t) => M.Soal.filter(s => s.Paket === paket && +s.Tingkat === t);
+function elkpd(paket, tingkat) {
+  const soal = soalDari(paket, tingkat);
+  if (!soal.length) {
+    tampil(kepala + `<div class="kartu"><h2>Soal belum ada</h2><p>Pelajaran ini belum punya soal untuk bantuan "${TINGKAT[tingkat]}".</p></div>`);
+    return pasangPulang(() => pilihPaket('elkpd'));
+  }
+  jalankan({
+    soal, polos: atur.fokus, pakaiWaktu: atur.fokus, pulang: () => pilihPaket('elkpd'),
+    selesai: k => {
+      const nilai = k.benar / k.jumlah;
+      let saran = tingkat;
+      if (nilai >= 0.8 && soalDari(paket, tingkat + 1).length) saran++;
+      else if (nilai < 0.4 && soalDari(paket, tingkat - 1).length) saran--;
+      akhir({
+        judul: 'Hebat, kamu menyelesaikan semua soal!', pesan: `${k.benar} dari ${k.jumlah} soal kamu jawab benar tanpa petunjuk.`,
+        tombol: [[saran === tingkat ? 'Latihan lagi' : `Coba "${TINGKAT[saran]}"`, () => { atur.tingkat = saran; elkpd(paket, saran); }]],
+        catatan: [['Benar tanpa bantuan', `${k.benar} dari ${k.jumlah}`], ['Petunjuk dipakai', k.petunjuk + ' kali'], ['Lama', jam(k.detik)], ['Saran berikutnya', TINGKAT[saran]]],
+        hasil: { aplikasi: 'elkpd', paket, tingkat, benar: k.benar, jumlah: k.jumlah, bantuan: k.petunjuk, detik: k.detik, saran }
+      });
+    }
+  });
+}
+
+// ---------- 2. Kartu Ulang Pintar ----------
+const kotakKartu = id => (atur.kemajuan[id] || { kotak: 0 }).kotak;
+function pilihKartu() {
+  const nama = unik(M.Kartu.map(k => k.Paket));
+  const siap = n => M.Kartu.filter(k => k.Paket === n && perluUlang(k)).length;
+  daftarPilihan('Pilih kartu', atur.kode ? '' : 'Masukkan kode murid di halaman depan supaya kemajuan kartu tersimpan.', nama, sesiKartu);
+  app.querySelectorAll('[data-i]').forEach(b => { const n = siap(nama[b.dataset.i]); b.insertAdjacentHTML('beforeend', `<br><span class="kecil" style="font-weight:400">${n ? n + ' kartu untuk hari ini' : 'Semua sudah diulang hari ini'}</span>`); });
+}
+const perluUlang = k => { const m = atur.kemajuan[k.ID]; return !m || m.ulang <= atur.hariIni; };
+function sesiKartu(paket) {
+  const semua = M.Kartu.filter(k => k.Paket === paket);
+  let siap = semua.filter(perluUlang);
+  const bebas = !siap.length;
+  if (bebas) siap = semua;
+  // Kartu yang pernah dipelajari didahulukan, mulai dari yang paling sulit.
+  const antre = acak(siap).sort((a, b) => (kotakKartu(a.ID) || 9) - (kotakKartu(b.ID) || 9)).slice(0, 10);
+  const jumlah = antre.length, pertama = {}, salah = {}, awal = Date.now();
+  let usai = 0;
+  function lihat() {
+    if (!antre.length) return tamat();
+    const k = antre[0];
+    // Pada kartu perkalian, hasil penjumlahannya tidak dijadikan pilihan supaya murid tidak terkecoh.
+    const kali = /^(\d+)\s*[×x*]\s*(\d+)$/i.exec(k.Depan.trim());
+    const a = kali ? +kali[1] : 0, n = kali ? +kali[2] : 0;
+    const lain = acak(unik(semua.map(x => x.Jawaban).filter(j => rapi(j) !== rapi(k.Jawaban) && !(kali && +j === a + n)))).slice(0, 2);
+    const depan = kali ? `${a} <span class="kali">×</span> ${n}` : aman(k.Depan);
+    const benda = kali && !k.Gambar && a >= 1 && a <= 10 && n >= 1 && a * n <= 60;
+    const artiKali = kali ? `<p class="artikali"><b>Perkalian:</b> ${a} kelompok, tiap kelompok berisi ${n}.</p>${benda ? `<div class="kelompokbenda">${susun('🔵', n, 6).repeat(a)}</div>` : ''}` : '';
+    const pilihan = acak([k.Jawaban, ...lain]);
+    tampil(kepala + `<div class="kartu"><p>${usai} dari ${jumlah} kartu selesai</p><div class="bilah"><i style="width:${usai / jumlah * 100}%"></i></div>
+      <div class="besar">${k.Gambar ? `<div class="gbr">${gambar(k.Gambar)}</div>` : ''}<h2 class="depan">${depan}</h2>${artiKali}</div>
+      <p class="ajak">${kali ? 'Berapa hasilnya?' : 'Pilih jawaban yang cocok.'} Belum ingat? Tekan Balik kartu.</p>
+      <div class="pilih ${pilihan.every(p => p.length <= 6) ? 'ringkas' : ''}">${pilihan.map((p, i) => `<button data-j="${i}">${aman(p)}</button>`).join('')}</div>
+      <div class="teman"><p class="kabar" role="status"></p></div><div class="baris"><button id="buka">Balik kartu</button></div><div class="maju"><button id="lanjut" class="utama" hidden>Kartu berikutnya ${PANAH}</button></div></div>`, atur.fokus);
+    pasangPulang(pilihKartu);
+    // Kartu yang sulit muncul paling banyak tiga kali dalam satu sesi, supaya murid tidak lelah.
+    const jawab = betul => {
+      if (!betul) salah[k.ID] = (salah[k.ID] || 0) + 1;
+      const cukup = betul || salah[k.ID] >= 3;
+      if (!(k.ID in pertama)) pertama[k.ID] = betul;
+      app.querySelectorAll('[data-j]').forEach(b => { b.disabled = true; if (rapi(b.textContent) === rapi(k.Jawaban)) b.classList.add('benar'); });
+      kabari(betul ? 'Benar!' : `Jawabannya ${k.Jawaban}. ` + (cukup ? 'Kita latih lagi lain waktu.' : 'Kartu ini akan muncul lagi.'), betul ? 'senang' : 'biasa');
+      cari('#buka').hidden = true;
+      munculkanLanjut();
+      if (atur.suara) ucap([/[0-9a-z]/i.test(k.Depan) ? bacaan(k.Depan) : '', k.Jawaban]);
+      antre.shift();
+      if (cukup) usai++; else antre.push(k);
+    };
+    klik('[data-j]', b => { const betul = rapi(b.textContent) === rapi(k.Jawaban); if (!betul) b.classList.add('coba'); jawab(betul); });
+    klik('#buka', () => jawab(false));
+    klik('#lanjut', () => { diam(); lihat(); });
+  }
+  function tamat() {
+    const id = Object.keys(pertama), benar = id.filter(i => pertama[i]).length;
+    const sulit = semua.filter(k => pertama[k.ID] === false).map(k => k.Depan);
+    akhir({
+      judul: 'Semua kartu selesai!', pesan: `${benar} dari ${jumlah} kartu langsung kamu ingat.`,
+      tombol: [['Pilih kartu lain', pilihKartu]],
+      catatan: [['Langsung ingat', `${benar} dari ${jumlah}`], ['Perlu diulang', sulit.join(', ') || 'tidak ada'], ['Lama', jam(detikSejak(awal))]],
+      hasil: { aplikasi: 'kartu', paket, benar, jumlah, detik: detikSejak(awal), rincian: sulit.length ? 'Perlu diulang: ' + sulit.join(', ') : 'Semua langsung ingat' },
+      // Latihan tambahan di luar jadwal tidak mengubah kotak.
+      kirimLain: atur.kode && !bebas ? async () => { atur.kemajuan = await panggil('simpanKemajuan', atur.kode, id.map(i => ({ id: i, benar: pertama[i] }))); } : null
+    });
+  }
+  lihat();
+}
+
+// ---------- 3. Bacaan Mudah (Penyederhana Materi) ----------
+/** Petunjuk soal bacaan: kalimat yang memuat jawaban dan paling banyak memakai kata dari pertanyaannya. */
+function kalimatKunci(kalimat, tanya, jawab) {
+  const kata = t => rapi(t).split(/[^0-9a-zà-ÿ'-]+/).filter(x => x.length > 2);
+  const inti = rapi(jawab).replace(/^(ke|di) /, ''), cariKata = kata(tanya);
+  const nilai = q => (rapi(q).includes(inti) ? cariKata.filter(k => kata(q).includes(k)).length + 1 : 0);
+  return kalimat.reduce((a, q) => (nilai(q) > nilai(a) ? q : a), '');
+}
+function pilihBacaan() { daftarPilihan('Pilih bacaan', '', M.Bacaan.map(b => b.Judul), n => baca(M.Bacaan.find(b => b.Judul === n))); }
+function baca(b) {
+  const kalimat = baris(b['Teks sederhana']);
+  const kata = baris(b['Kata sulit']).map(x => { const i = x.indexOf('='); return i < 0 ? null : [x.slice(0, i).trim(), x.slice(i + 1).trim()]; }).filter(Boolean);
+  const soal = baris(b.Soal).map(x => { const [Pertanyaan, p, Jawaban] = x.split('|').map(y => y.trim()); return { Pertanyaan, Jawaban, Pilihan: p.split(';').join('|'), 'Petunjuk 1': kalimatKunci(kalimat, Pertanyaan, Jawaban) }; });
+  tampil(kepala + `<div class="kartu"><h2>${aman(b.Judul)}</h2>${catatanSuara(kalimat)}<p>Tekan kalimat untuk mendengarnya.</p>
+    ${kalimat.map((q, i) => `<button class="kalimat" data-q="${i}">${aman(q)}</button>`).join('')}
+    ${kata.length ? `<h3>Arti kata</h3><div class="baris">${kata.map(([k], i) => `<button data-a="${i}" aria-pressed="false">${aman(k)}</button>`).join('')}</div><p id="arti" class="kabar" role="status"></p>` : ''}
+    <div class="baris" style="margin-top:14px"><button id="semua">Bacakan semua</button><button id="lanjut" class="utama">${soal.length ? 'Aku siap menjawab' : 'Selesai membaca'} ${PANAH}</button></div></div>`, atur.fokus);
+  pasangPulang(pilihBacaan);
+  const awal = Date.now(), layar = giliranLayar;
+  const tandai = i => app.querySelectorAll('[data-q]').forEach(q => q.classList.toggle('kini', +q.dataset.q === i));
+  const bacakan = (i, terus) => {
+    if (layar !== giliranLayar || i >= kalimat.length) return;
+    tandai(i);
+    ucap(kalimat[i], terus && adaBunyi(kalimat[i]) ? () => bacakan(i + 1, true) : null);
+  };
+  klik('[data-q]', q => bacakan(+q.dataset.q));
+  klik('#semua', () => bacakan(0, true));
+  klik('[data-a]', q => { app.querySelectorAll('[data-a]').forEach(x => x.setAttribute('aria-pressed', x === q)); const [k, a] = kata[q.dataset.a]; cari('#arti').textContent = `${k}: ${a}`; ucap(`${k} artinya ${a}`); });
+  if (atur.suara) bacakan(0, true);
+  const tamat = (benar, jumlah, bantuan) => akhir({
+    judul: 'Kamu selesai membaca!', pesan: jumlah ? `${benar} dari ${jumlah} pertanyaan kamu jawab benar tanpa petunjuk.` : 'Coba ceritakan isi bacaan kepada guru.',
+    tombol: [['Bacaan lain', pilihBacaan], ['Baca lagi', () => baca(b)]],
+    catatan: [['Bacaan', b.Judul], ...(jumlah ? [['Benar tanpa bantuan', `${benar} dari ${jumlah}`]] : []), ['Lama', jam(detikSejak(awal))]],
+    hasil: { aplikasi: 'bacaan', paket: b.Judul, benar: jumlah ? benar : '', jumlah: jumlah || '', bantuan, detik: detikSejak(awal) }
+  });
+  klik('#lanjut', () => { diam(); if (!soal.length) return tamat(0, 0, 0); jalankan({ soal, teks: kalimat, polos: atur.fokus, pulang: () => baca(b), selesai: k => tamat(k.benar, k.jumlah, k.petunjuk) }); });
+}
+
+// ---------- 4. Papan Bicara ----------
+function papan() {
+  const kategori = unik(M.Papan.map(p => p.Kategori));
+  if (!kategori.length) return daftarPilihan('Papan Bicara', '', [], () => {});
+  const kalimat = [];
+  const contohGambar = k => { const g = M.Papan.find(p => p.Kategori === k).Gambar; return /^(https|gambar):/i.test(g) ? '' : aman(huruf(g)[0]); };
+  // Kalimat lengkap yang tinggal ditekan, sekaligus contoh cara merangkai kata.
+  const contohKalimat = [['Saya', 'Mau', 'Minum'], ['Saya', 'Mau', 'Toilet'], ['Saya', 'Sakit'], ['Saya', 'Tidak', 'Mau']]
+    .map(k => k.map(kata => M.Papan.find(p => rapi(p.Kata) === rapi(kata)))).filter(k => k.every(Boolean));
+  let kini = kategori[0];
+  tampil(kepala + `<div class="kartu"><h2>Papan Bicara</h2>${catatanSuara(M.Papan.map(p => p.Ucapan || p.Kata))}
+    <p class="cara"><b>1</b> Pilih kelompok kata. <b>2</b> Tekan gambarnya. <b>3</b> Tekan Ucapkan.</p>
+    <div class="susun"><div class="pita" aria-live="polite"></div>
+    <div class="baris"><button id="ucapkan" class="utama">Ucapkan</button><button id="hapus">Hapus</button><button id="kosong">Kosongkan</button></div></div>
+    ${contohKalimat.length ? `<div class="siapucap"><span>Contoh kalimat:</span>${contohKalimat.map((k, i) => `<button data-s="${i}">${aman(k.map((p, n) => n ? (p.Ucapan || p.Kata).toLowerCase() : p.Ucapan || p.Kata).join(' '))}</button>`).join('')}</div>` : ''}
+    <div class="baris">${kategori.map((k, i) => `<button data-k="${i}" style="--w:${WARNA_KATA[i % 6]}">${contohGambar(k)} ${aman(k)}</button>`).join('')}</div>
+    <div class="ubinan"></div></div>`);
+  pasangPulang();
+  const pita = () => { cari('.pita').innerHTML = kalimat.length ? kalimat.map(p => `<span>${gambar(p.Gambar)} ${aman(p.Kata)}</span>`).join('') : '<em>Tekan gambar untuk menyusun kalimat.</em>'; };
+  const isi = () => {
+    const daftar = M.Papan.filter(p => p.Kategori === kini);
+    app.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', kategori[b.dataset.k] === kini));
+    cari('.ubinan').style.setProperty('--w', WARNA_KATA[kategori.indexOf(kini) % 6]);
+    cari('.ubinan').innerHTML = daftar.map((p, i) => `<button class="ubin" data-p="${i}"><span>${gambar(p.Gambar)}</span>${aman(p.Kata)}</button>`).join('');
+    klik('[data-p]', b => { const p = daftar[b.dataset.p]; kalimat.push(p); pita(); ucap(p.Ucapan || p.Kata); });
+  };
+  klik('[data-k]', b => { kini = kategori[b.dataset.k]; isi(); });
+  const ucapkan = () => { const kata = kalimat.map(p => p.Ucapan || p.Kata), utuh = kata.join(' '); ucap(rekaman(utuh) ? utuh : kata); };
+  klik('#ucapkan', () => { if (kalimat.length) ucapkan(); });
+  klik('[data-s]', b => { kalimat.splice(0, kalimat.length, ...contohKalimat[b.dataset.s]); pita(); ucapkan(); });
+  klik('#hapus', () => { kalimat.pop(); pita(); });
+  klik('#kosong', () => { kalimat.length = 0; pita(); });
+  pita(); isi();
+}
+
+// ---------- 5. Dengar dan Tirukan ----------
+function pilihTirukan() { daftarPilihan('Pilih kata', 'Guru mendampingi di sampingmu.', unik(M.Papan.map(p => p.Kategori)), tirukan); }
+function tirukan(kategori) {
+  const kata = M.Papan.filter(p => p.Kategori === kategori), tanda = {}, awal = Date.now();
+  const NAMA = { meniru: 'Menirukan', dekat: 'Mendekati', belum: 'Belum' };
+  const tamat = () => {
+    const isi = j => kata.filter((_, i) => tanda[i] === j).map(p => p.Kata);
+    const catatan = Object.keys(NAMA).map(j => [NAMA[j], isi(j).join(', ') || '-']);
+    akhir({
+      judul: 'Terima kasih sudah mencoba!', pesan: `Kamu berlatih ${Object.keys(tanda).length} kata.`,
+      tombol: [['Pilih kata lain', pilihTirukan]], catatan: [...catatan, ['Lama', jam(detikSejak(awal))]],
+      hasil: { aplikasi: 'tirukan', paket: kategori, benar: isi('meniru').length, jumlah: Object.keys(tanda).length, detik: detikSejak(awal), rincian: catatan.map(c => c.join(': ')).join('. ') }
+    });
+  };
+  const lihat = i => {
+    if (i >= kata.length) return Object.keys(tanda).length ? tamat() : pilihTirukan();
+    const p = kata[i], suku = sukuKata(p.Kata), bunyi = adaBunyi(p.Ucapan || p.Kata);
+    tampil(kepala + `<div class="kartu besar">${catatanSuara([p.Ucapan || p.Kata])}<div class="sisi tiru"><div><p>Kata ${i + 1} dari ${kata.length}</p><div class="gbr">${gambar(p.Gambar)}</div><h2>${aman(p.Kata)}</h2>${suku === p.Kata ? '' : `<p class="suku" aria-hidden="true">${aman(suku)}</p>`}</div><div><p id="aba" class="kabar" role="status"></p><div class="jam"></div>
+      <div class="baris"><button id="lagi">Dengarkan lagi</button><button id="pelan">Lebih pelan</button></div>
+      <div class="guru"><p>Guru menandai:</p><div class="baris">${Object.keys(NAMA).map(j => `<button data-n="${j}">${NAMA[j]}</button>`).join('')}<button id="lewati">Lewati</button>${Object.keys(tanda).length ? '<button id="cukup">Cukup dulu</button>' : ''}</div></div></div></div></div>`, atur.fokus);
+    pasangPulang(pilihTirukan);
+    const aba = cari('#aba'), lingkar = cari('.jam');
+    let putaran = 0;
+    const dengar = kecepatan => {
+      const ini = ++putaran;
+      clearInterval(detak);
+      lingkar.style.setProperty('--p', '100%');
+      aba.textContent = bunyi ? 'Dengarkan dulu.' : 'Guru mengucapkan kata ini.';
+      let sudah = false;
+      const tunggu = () => {
+        if (sudah || ini !== putaran || !aba.isConnected) return;
+        sudah = true;
+        aba.textContent = 'Sekarang giliranmu.';
+        hitung(8, (_, persen) => lingkar.style.setProperty('--p', persen + '%'), () => { aba.textContent = 'Bagus, kamu sudah mencoba.'; });
+      };
+      if (bunyi) ucap(p.Ucapan || p.Kata, tunggu, kecepatan);
+      setTimeout(tunggu, bunyi ? 6500 : 3000); // Cadangan bila perangkat tidak memberi tanda selesai bicara.
+    };
+    klik('#lagi', () => dengar());
+    klik('#pelan', () => dengar(0.7));
+    klik('[data-n]', b => { tanda[i] = b.dataset.n; lihat(i + 1); });
+    klik('#lewati', () => lihat(i + 1));
+    klik('#cukup', () => { diam(); tamat(); });
+    dengar();
+  };
+  lihat(0);
+}
+
+// ---------- 6. Cerita Bergambar ----------
+function pilihCerita() { daftarPilihan('Pilih cerita', '', unik(M.Cerita.map(c => c.Judul)), cerita); }
+function cerita(judul) {
+  const langkah = urut(M.Cerita.filter(c => c.Judul === judul)), awal = Date.now();
+  let campur = acak(langkah), pilih = [], salah = 0;
+  if (langkah.length > 1 && campur.every((c, i) => c === langkah[i])) campur.reverse();
+  function urutkan(pesan) {
+    tampil(kepala + `<div class="kartu"><h2>${aman(judul)}</h2><p>Tekan gambar sesuai urutan cerita, mulai dari yang pertama.</p>
+      <div class="ubinan adeganan">${campur.map((c, i) => `<button class="ubin" data-c="${i}"><span>${gambar(c.Gambar)}</span><small>${aman(c.Kalimat)}</small></button>`).join('')}</div>
+      <p class="kabar" role="status">${pesan || ''}</p><div class="baris"><button id="dengar">Dengarkan cerita</button><button id="ulangi">Ulangi urutan</button><button id="cek" class="utama" disabled>Periksa</button></div></div>`, atur.fokus);
+    pasangPulang(pilihCerita);
+    const gambarNomor = () => {
+      app.querySelectorAll('[data-c]').forEach(b => {
+        const n = pilih.indexOf(campur[b.dataset.c]);
+        b.setAttribute('aria-pressed', n >= 0);
+        b.setAttribute('aria-label', campur[b.dataset.c].Kalimat + (n >= 0 ? `, urutan ${n + 1}` : ''));
+        const i = b.querySelector('i'); if (i) i.remove();
+        if (n >= 0) b.insertAdjacentHTML('beforeend', `<i>${n + 1}</i>`);
+      });
+      cari('#cek').disabled = pilih.length < langkah.length;
+    };
+    klik('[data-c]', b => { const c = campur[b.dataset.c], n = pilih.indexOf(c); if (n >= 0) pilih.splice(n, 1); else { pilih.push(c); if (adaBunyi(c.Kalimat)) ucap(c.Kalimat); } gambarNomor(); });
+    klik('#dengar', () => ucap(langkah.map(l => l.Kalimat)));
+    klik('#ulangi', () => { pilih = []; gambarNomor(); });
+    klik('#cek', () => {
+      if (pilih.every((c, i) => c.Gambar === langkah[i].Gambar)) return ceritakan();
+      salah++;
+      // Gambar yang urutannya sudah tepat tetap terpasang.
+      const tepat = pilih.findIndex((c, i) => c !== langkah[i]);
+      pilih = pilih.slice(0, tepat);
+      urutkan(tepat ? `${tepat} gambar pertama sudah tepat. Lanjutkan dari sana.` : 'Belum tepat. Dengarkan cerita, lalu coba lagi.');
+      gambarNomor();
+    });
+    gambarNomor();
+  }
+  function ceritakan() {
+    let tampak = true;
+    tampil(kepala + `<div class="kartu"><h2>Urutannya tepat!</h2>${catatanSuara(langkah.map(l => l.Kalimat))}<p>Dengarkan ceritanya. Lalu ceritakan dengan kata-katamu sendiri.</p>
+      <ol>${langkah.map((l, i) => `<li><span class="besarkan">${gambar(l.Gambar)}</span><span class="kal" style="font-size:21px">${aman(l.Kalimat)}</span><button data-l="${i}" style="margin-left:auto">Dengar</button></li>`).join('')}</ol>
+      <div class="baris" style="margin-top:16px"><button id="semua">Dengarkan semua</button><button id="sembunyi">Sembunyikan kalimat</button><button id="lanjut" class="utama">Aku sudah bercerita</button></div></div>`, atur.fokus);
+    pasangPulang(pilihCerita);
+    klik('[data-l]', b => ucap(langkah[b.dataset.l].Kalimat));
+    klik('#semua', () => ucap(langkah.map(l => l.Kalimat)));
+    klik('#sembunyi', b => { tampak = !tampak; app.querySelectorAll('.kal').forEach(x => { x.style.visibility = tampak ? '' : 'hidden'; }); b.textContent = tampak ? 'Sembunyikan kalimat' : 'Tampilkan kalimat'; });
+    klik('#lanjut', () => akhir({
+      judul: 'Ceritamu bagus!', pesan: 'Kamu sudah mengurutkan gambar dan bercerita.', tombol: [['Cerita lain', pilihCerita]],
+      catatan: [['Cerita', judul], ['Urutan benar', salah ? `pada percobaan ke-${salah + 1}` : 'langsung benar'], ['Lama', jam(detikSejak(awal))]],
+      hasil: { aplikasi: 'cerita', paket: judul, benar: salah ? 0 : 1, jumlah: 1, detik: detikSejak(awal), rincian: `Urutan benar pada percobaan ke-${salah + 1}` }
+    }));
+    if (atur.suara) ucap(langkah.map(l => l.Kalimat));
+  }
+  urutkan();
+}
+
+// ---------- 7. Jadwal Fokus ----------
+function pilihJadwal() {
+  const nama = unik(M.Jadwal.map(j => j.Nama));
+  if (nama.length === 1) return jadwal(nama[0]);
+  daftarPilihan('Pilih jadwal', '', nama, jadwal);
+}
+function jadwal(nama) {
+  const langkah = urut(M.Jadwal.filter(j => j.Nama === nama)), awal = Date.now();
+  let no = 0;
+  const lihat = () => {
+    if (no >= langkah.length) return akhir({
+      judul: 'Semua langkah selesai!', pesan: 'Kamu menyelesaikan jadwal sampai akhir.', tombol: [['Ulangi jadwal', () => jadwal(nama)]],
+      catatan: [['Jadwal', nama], ['Langkah selesai', `${langkah.length} dari ${langkah.length}`], ['Lama', jam(detikSejak(awal))]],
+      hasil: { aplikasi: 'jadwal', paket: nama, benar: langkah.length, jumlah: langkah.length, detik: detikSejak(awal) }
+    });
+    const l = langkah[no], detik = Math.max(1, Math.round((Number(l.Menit.replace(',', '.')) || 1) * 60));
+    tampil(kepala + `<div class="sisi"><div class="kartu besar"><div class="gbr" style="font-size:84px">${gambar(l.Gambar)}</div><h2>${aman(l.Langkah)}</h2><div class="jam"></div><p id="sisa" class="tanya">${jam(detik)}</p>
+      <div class="baris"><button id="mulai" class="utama">Mulai waktu</button><button id="beres">Selesai</button></div></div>
+      <ol>${langkah.map((x, i) => `<li class="${i < no ? 'usai' : i === no ? 'kini' : ''}"><span>${gambar(x.Gambar)}</span><span>${aman(x.Langkah)}</span><small>${i < no ? 'Selesai' : aman(x.Menit) + ' menit'}</small></li>`).join('')}</ol></div>`, true);
+    pasangPulang();
+    if (atur.suara) ucap(l.Langkah);
+    klik('#beres', () => { diam(); no++; lihat(); });
+    klik('#mulai', b => { b.hidden = true; hitung(detik, lingkaran, () => { cari('#sisa').textContent = 'Waktu habis'; ucap('Waktu habis. Tekan selesai kalau sudah.'); }); });
+  };
+  lihat();
+}
+
+// ---------- 8. Misi Pendek ----------
+function misi(paket) {
+  const t = [atur.tingkat, 1, 2, 3].find(x => soalDari(paket, x).length);
+  const total = { misi: 0, benar: 0, jumlah: 0, petunjuk: 0, percobaan: 0, jeda: 0 }, awal = Date.now();
+  let sisa = [];
+  const tamat = () => akhir({
+    judul: `${total.misi} misi selesai!`, pesan: `Kamu mengumpulkan ${total.jumlah} bintang karena terus mencoba.`, tombol: [['Misi lain', () => pilihPaket('misi')]],
+    catatan: [['Misi selesai', total.misi], ['Benar tanpa bantuan', `${total.benar} dari ${total.jumlah}`], ['Jumlah percobaan', total.percobaan], ['Jeda diambil', total.jeda], ['Lama', jam(detikSejak(awal))]],
+    hasil: { aplikasi: 'misi', paket, tingkat: t, benar: total.benar, jumlah: total.jumlah, bantuan: total.petunjuk, detik: detikSejak(awal), rincian: `${total.misi} misi, ${total.percobaan} percobaan, ${total.jeda} jeda` }
+  });
+  const mulai = () => {
+    if (sisa.length < data.soalPerMisi) sisa = acak(soalDari(paket, t));
+    jalankan({
+      soal: sisa.splice(0, data.soalPerMisi), polos: true, pulang: () => total.misi ? tamat() : pilihPaket('misi'),
+      selesai: k => {
+        total.misi++;
+        ['benar', 'jumlah', 'petunjuk', 'percobaan'].forEach(x => { total[x] += k[x]; });
+        tampil(`<div class="kartu besar"><div class="gbr" style="font-size:64px">${'⭐'.repeat(k.jumlah)}</div><h2>Misi ${total.misi} selesai!</h2><p>Satu bintang untuk setiap soal yang kamu selesaikan.</p>
+          <div class="baris"><button id="rehat" class="utama">Jeda gerak</button><button id="cukup">Cukup untuk hari ini</button></div></div>`, true);
+        klik('#rehat', () => { total.jeda++; jeda(mulai, ['Cukup dulu', tamat]); });
+        klik('#cukup', tamat);
+      }
+    });
+  };
+  mulai();
+}
+
+// ---------- mulai ----------
+async function siap() {
+  try {
+    data = await panggil('ambilData');
+    M = data.materi;
+    depan();
+  } catch (e) {
+    tampil(`<h1>Teman Belajar</h1><div class="kartu"><h2>Pelajaran belum terbuka</h2><p>${aman(e && e.message)}</p><div class="baris"><button id="ulang" class="utama">Coba lagi</button><button id="guru">Untuk guru</button></div></div>`);
+    klik('#ulang', siap);
+    klik('#guru', keGuru);
+  }
+}
+cariSuara();
+if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', cariSuara);
+window.addEventListener('rekamansiap', cariSuara);
+siap();
+return () => { clearInterval(detak); diam(); window.removeEventListener('rekamansiap', cariSuara); };
+}
+
+// ---------- dashboard guru ----------
+function dashboardGuru() {
+const app = document.getElementById('app'), dialog = document.getElementById('dialog');
+const ikon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const MENU = [
+  ['beranda', 'Beranda', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', beranda],
+  ['murid', 'Murid', '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-5 14-5 14 0M16 4.5a4 4 0 010 7M18 15c3 .6 4 3 4 6"/>', murid],
+  ['materi', 'Materi', '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>', materi],
+  ['aplikasi', 'Aplikasi', '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>', aplikasi],
+  ['hasil', 'Hasil', '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', hasil],
+  ['ai', 'Atur AI', '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.5 18.5h5"/>', ai]
+];
+const APLIKASI = {
+  elkpd: ['E-LKPD Bertingkat', 'Lambat belajar'], kartu: ['Kartu Ulang Pintar', 'Lambat belajar'], bacaan: ['Bacaan Mudah', 'Lambat belajar'],
+  papan: ['Papan Bicara', 'Speech delay'], tirukan: ['Dengar dan Tirukan', 'Speech delay'], cerita: ['Cerita Bergambar', 'Speech delay'],
+  jadwal: ['Jadwal Fokus', 'Pemusatan perhatian'], misi: ['Misi Pendek', 'Pemusatan perhatian']
+};
+const KELAS_FOKUS = { 'Lambat belajar': 'belajar', 'Speech delay': 'bicara', 'Pemusatan perhatian': 'fokusan' };
+const kelasFokus = k => KELAS_FOKUS[(APLIKASI[k] || [])[1]] || '';
+const TINGKAT = { 1: 'Dengan contoh', 2: 'Dengan petunjuk', 3: 'Mandiri' };
+const PETUNJUK_GAMBAR = 'Tekan Pilih gambar, atau tempel tautan foto dari Google Drive yang dibagikan kepada siapa saja yang memiliki tautan. Emoji juga bisa diketik.';
+const EMOJI = '🍎 🍌 🥕 🐟 🐓 🐱 🐄 🦋 🌳 🌸 🌧 🌞 🌙 ⭐ 🏠 🕌 🏫 📖 ✏️ 🎒 🪑 🚪 ⏰ 🧼 🚰 💧 🍚 🥛 🧻 🚻 🛏 👕 👟 🚲 🚌 ⚽ 👦 👧 👨 👩 👵 👴 👂 👁 👃 👄 ✋ 🦶 🤲 👋 😀 😢 😠 😨 😴 🤒'.split(' ');
+// Tiap lembar: nama, kolom pengelompokan, judul baris, keterangan baris, medan formulir.
+const LEMBAR = {
+  Soal: { nama: 'Soal', untuk: 'E-LKPD Bertingkat dan Misi Pendek', grup: 'Paket', judul: o => o.Pertanyaan, ket: o => `Tingkat ${o.Tingkat} · Jawaban: ${o.Jawaban}`, medan: [
+    ['Paket', 'daftar', 'Nama pelajaran', 'Pilih yang sudah ada, atau tulis nama baru.'], ['Tingkat', 'pilih', 'Tingkat bantuan', '', [['1', '1. Dengan contoh'], ['2', '2. Dengan petunjuk'], ['3', '3. Mandiri']]],
+    ['Pertanyaan', 'teks', 'Pertanyaan'], ['Pilihan', 'teks', 'Pilihan jawaban', 'Pisahkan dengan tanda |. Kosongkan untuk soal isian. Contoh: 5 | 3 | 7'], ['Jawaban', 'teks', 'Jawaban benar', 'Sama persis dengan salah satu pilihan.'],
+    ['Gambar', 'teks', 'Gambar (boleh kosong)', PETUNJUK_GAMBAR], ['Contoh', 'teks', 'Contoh (boleh kosong)', 'Tampil sebelum soal, cocok untuk tingkat 1.'], ['Petunjuk 1', 'teks', 'Petunjuk pertama'], ['Petunjuk 2', 'teks', 'Petunjuk kedua']] },
+  Kartu: { nama: 'Kartu', untuk: 'Kartu Ulang Pintar', grup: 'Paket', judul: o => o.Depan, ket: o => 'Jawaban: ' + o.Jawaban, medan: [
+    ['Paket', 'daftar', 'Nama kumpulan kartu', 'Buat minimal 3 kartu agar pilihan jawaban muncul lengkap.'], ['Depan', 'teks', 'Sisi depan'], ['Jawaban', 'teks', 'Jawaban'], ['Gambar', 'teks', 'Gambar (boleh kosong)', PETUNJUK_GAMBAR]] },
+  Bacaan: { nama: 'Bacaan', untuk: 'Bacaan Mudah', judul: o => o.Judul, ket: o => garis(o['Teks sederhana']).length + ' kalimat · ' + garis(o.Soal).length + ' soal', medan: [
+    ['Judul', 'teks', 'Judul'], ['Teks sederhana', 'panjang', 'Teks sederhana', 'Satu kalimat pendek per baris. Sebaiknya paling banyak 5 kalimat supaya mudah diingat.'], ['Kata sulit', 'panjang', 'Kata sulit (boleh kosong)', 'Satu per baris. Contoh: awan = kumpulan titik air di langit'],
+    ['Soal', 'panjang', 'Soal (boleh kosong)', 'Satu per baris: pertanyaan | pilihan; pilihan; pilihan | jawaban'], ['Teks asli', 'panjang', 'Teks asli', 'Hanya untuk guru, sebagai pembanding.']] },
+  Papan: { nama: 'Papan kata', untuk: 'Papan Bicara dan Dengar dan Tirukan', grup: 'Kategori', judul: o => o.Kata, ket: o => 'Diucapkan: ' + (o.Ucapan || o.Kata), medan: [
+    ['Kategori', 'daftar', 'Kategori'], ['Kata', 'teks', 'Kata pada gambar'], ['Gambar', 'teks', 'Gambar', PETUNJUK_GAMBAR], ['Ucapan', 'teks', 'Yang diucapkan (boleh kosong)', 'Isi bila berbeda dari kata. Contoh: Tolong bantu saya']] },
+  Cerita: { nama: 'Cerita', untuk: 'Cerita Bergambar', grup: 'Judul', judul: o => `${o.Urutan}. ${o.Kalimat}`, ket: () => '', medan: [
+    ['Judul', 'daftar', 'Judul cerita'], ['Urutan', 'angka', 'Urutan ke-'], ['Gambar', 'teks', 'Gambar', PETUNJUK_GAMBAR], ['Kalimat', 'teks', 'Kalimat']] },
+  Jadwal: { nama: 'Jadwal', untuk: 'Jadwal Fokus', grup: 'Nama', judul: o => `${o.Urutan}. ${o.Langkah}`, ket: o => o.Menit + ' menit', medan: [
+    ['Nama', 'daftar', 'Nama jadwal'], ['Urutan', 'angka', 'Urutan ke-'], ['Langkah', 'teks', 'Langkah'], ['Menit', 'teks', 'Lama (menit)'], ['Gambar', 'teks', 'Gambar (boleh kosong)', PETUNJUK_GAMBAR]] }
+};
+let D = null, halamanKini = 'beranda', lembarKini = 'Soal', cariKini = '';
+const saring = { kode: '', aplikasi: '' }, terbuka = new Set();
+
+// ---------- alat bantu ----------
+const aman = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const unik = a => [...new Set(a)];
+const garis = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+const ya = s => String(s).toLowerCase() === 'ya';
+const jam = d => Math.floor(d / 60) + ' mnt ' + (d % 60) + ' dtk';
+const tanggal = w => { const [t, j] = w.split(' '), [y, b, h] = t.split('-'); return `${+h} ${['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][b - 1] || b} ${y}, ${(j || '').replace(':', '.')}`; };
+const gambar = rupa;
+// Daftar cukup menampilkan emoji pertama.
+const satu = g => /^(https|gambar):/i.test(g) || !window.Intl || !Intl.Segmenter ? g : [...new Intl.Segmenter('id').segment(g)][0].segment;
+const klik = (akar, pilih, fn) => akar.querySelectorAll(pilih).forEach(b => b.addEventListener('click', e => fn(b, e)));
+let jedaPesan = 0;
+function pesan(t) { const p = document.getElementById('pesan'); p.textContent = t; p.hidden = false; clearTimeout(jedaPesan); jedaPesan = setTimeout(() => { p.hidden = true; }, 4500); }
+/** Token hanya bertahan selama tab ini terbuka. Password tidak disimpan. */
+let token = '';
+try { token = sessionStorage.getItem('tb:token') || ''; } catch (_) { /* penyimpanan tertutup */ }
+function simpanToken(t) { token = t; try { if (t) sessionStorage.setItem('tb:token', t); else sessionStorage.removeItem('tb:token'); } catch (_) { /* cukup di memori */ } }
+async function server(aksi, isi) {
+  try { return await panggil('perintahGuru', token, aksi, isi || {}); } catch (e) {
+    if (/masuk lagi/.test(e.message) && app.isConnected) { simpanToken(''); D = null; if (dialog.open) dialog.close(); formMasuk(e.message); }
+    throw e;
+  }
+}
+/** Menjalankan perintah dari sebuah tombol: tombol dikunci, lalu hasil atau pesan salah ditampilkan. */
+async function kerjakan(tombol, aksi, isi, sukses, tempatSalah) {
+  const teks = tombol.textContent;
+  tombol.disabled = true; tombol.textContent = 'Memproses…';
+  if (tempatSalah) tempatSalah.textContent = '';
+  try {
+    const h = await server(aksi, isi);
+    if (h && h.lembar) D = h;
+    if (sukses) sukses(h);
+    return true;
+  } catch (e) {
+    if (tempatSalah) { tempatSalah.textContent = e.message; tempatSalah.scrollIntoView({ block: 'nearest' }); } else pesan(e.message);
+    return false;
+  } finally { tombol.disabled = false; tombol.textContent = teks; }
+}
+function buka(html) { dialog.innerHTML = html; if (!dialog.open) dialog.showModal(); dialog.scrollTop = 0; klik(dialog, '[data-tutup]', () => dialog.close()); }
+function yakin(judul, isi, tombol, lakukan) {
+  buka(`<div class="dalam"><h2>${aman(judul)}</h2><p>${aman(isi)}</p><p class="salah"></p><div class="kaki"><button class="bahaya" id="lakukan">${aman(tombol)}</button><button data-tutup>Batal</button></div></div>`);
+  klik(dialog, '#lakukan', b => lakukan(b, dialog.querySelector('.salah')));
+}
+async function salin(teks, kotak) {
+  try { await navigator.clipboard.writeText(teks); return true; } catch (_) { /* coba cara lama */ }
+  if (kotak) { kotak.focus(); kotak.select(); try { return document.execCommand('copy'); } catch (_) { return false; } }
+  return false;
+}
+function pergi(nama) {
+  halamanKini = nama;
+  document.querySelector('nav').innerHTML = `<strong>${kucing()}Teman Belajar</strong>` + MENU.map(([k, n, g]) => `<button data-m="${k}" ${k === nama ? 'aria-current="page"' : ''}>${ikon(g)}<span>${n}</span></button>`).join('');
+  klik(document, '[data-m]', b => { pergi(b.dataset.m); window.scrollTo(0, 0); });
+  MENU.find(m => m[0] === nama)[3]();
+}
+const segarkan = () => { const y = window.scrollY; pergi(halamanKini); window.scrollTo(0, y); };
+const namaMurid = kode => (D.lembar.Murid.find(m => m.Kode === kode) || {}).Panggilan || kode;
+const draf = () => Object.keys(LEMBAR).reduce((n, l) => n + D.lembar[l].filter(o => o.Status !== 'Terbit').length, 0);
+
+// ---------- beranda ----------
+function beranda() {
+  const p = D.pengaturan, H = D.lembar.Hasil, alamat = ALAMAT_MURID;
+  const muridAsli = D.lembar.Murid.filter(m => !/^Contoh \d$/.test(m.Panggilan)).length;
+  const langkah = [
+    [!D.akun.sandiAwal, 'Ganti password awal', D.akun.sandiAwal ? 'Password awal mudah ditebak, dan halaman ini dapat dibuka siapa saja.' : 'Password sudah diganti.', 'akun'],
+    [muridAsli > 0, 'Tambahkan murid', muridAsli ? muridAsli + ' murid sudah ditambahkan.' : 'Masih berisi tiga murid contoh.', 'murid'],
+    [draf() === 0, 'Periksa materi', draf() ? draf() + ' baris masih draf dan belum terlihat murid.' : 'Semua materi sudah terbit.', 'materi'],
+    ...(DI_GOOGLE && !window.REKAMAN_TB ? [] : [[!!window.REKAMAN_TB, 'Pasang rekaman suara', window.REKAMAN_TB ? 'Suara bahasa Indonesia sudah terpasang.' : 'Unggah berkas suara.js ke GitHub, di tempat yang sama dengan index.html.', null]]),
+    [H.length > 0, 'Coba sebagai murid', H.length ? H.length + ' hasil sudah tercatat.' : 'Buka tautan murid, lalu selesaikan satu kegiatan.', 'hasil']
+  ];
+  app.innerHTML = `<div class="salam"><div><h1>${aman(p['Nama kelas']) || 'Kelas saya'}</h1><p>${D.lembar.Murid.length} murid · ${p['Aplikasi aktif'].length} dari 8 aplikasi menyala · ${H.length} hasil</p></div>${kucing('senang')}</div>
+    <h2>Langkah awal</h2><ul class="langkah">${langkah.map(([ok, j, k, ke]) => `<li class="${ok ? 'sudah' : ''}"><span class="cek" aria-label="${ok ? 'sudah' : 'belum'}">${ok ? '✓' : ''}</span><div class="isi"><b>${j}</b><span>${k}</span></div>${ke ? `<button data-ke="${ke}">Buka</button>` : ''}</li>`).join('')}</ul>
+    ${alamat ? `<h2>Halaman murid</h2><p>Bagikan alamat ini kepada murid bersama kodenya.</p><div class="baris"><input id="alamat" readonly aria-label="Alamat halaman murid" value="${aman(alamat)}" style="flex:1 1 240px;min-width:0"><button id="salinT">Salin alamat</button></div>` : ''}
+    ${H.length ? `<h2>Kegiatan terbaru</h2>${[...H].reverse().slice(0, 5).map(barisHasil).join('')}` : ''}
+    <h2>Akun guru</h2><p>Masuk sebagai <b>${aman(D.akun.username)}</b>. Semua guru memakai akun yang sama.</p><div class="baris"><button id="akun">Ganti password</button><button id="keluar">Keluar</button></div>`;
+  klik(app, '[data-ke]', b => b.dataset.ke === 'akun' ? formAkun() : pergi(b.dataset.ke));
+  klik(app, '#akun', formAkun);
+  klik(app, '#keluar', () => { panggil('keluarGuru', token).catch(() => {}); simpanToken(''); keMurid(); });
+  klik(app, '#salinT', async () => pesan(await salin(alamat, app.querySelector('#alamat')) ? 'Alamat disalin.' : 'Tekan lama pada alamat untuk menyalin.'));
+  pasangHasil();
+}
+
+// ---------- murid ----------
+function murid() {
+  app.innerHTML = `<div class="baris sela"><h1>Murid</h1><button class="utama" id="tambah">Tambah murid</button></div>
+    <p class="redup">Pakai panggilan pendek, bukan nama lengkap. Jangan menulis diagnosis atau NISN.</p>
+    ${D.lembar.Murid.map(m => {
+      const h = D.lembar.Hasil.filter(x => x.Kode === m.Kode), bantuan = [TINGKAT[m.Tingkat] || TINGKAT[1], ya(m['Bacakan otomatis']) && 'dibacakan', ya(m['Mode fokus']) && `fokus ${m['Menit fokus']} menit`].filter(Boolean).join(', ');
+      return `<div class="item"><span class="bulat ${['belajar', 'bicara', 'fokusan'][D.lembar.Murid.indexOf(m) % 3]}" aria-hidden="true">${aman([...m.Panggilan][0].toUpperCase())}</span><div class="isi"><b>${aman(m.Panggilan)} <span class="cap">${aman(m.Kode)}</span></b><span>${bantuan}. ${h.length ? h.length + ' hasil, terakhir ' + tanggal(h[h.length - 1].Waktu) : 'Belum ada hasil'}.</span></div><div class="baris aksi"><button data-u="${m.ID}">Ubah</button><button data-h="${aman(m.Kode)}">Hasil</button></div></div>`;
+    }).join('') || '<p>Belum ada murid.</p>'}`;
+  klik(app, '#tambah', () => formMurid());
+  klik(app, '[data-u]', b => formMurid(D.lembar.Murid.find(m => m.ID === b.dataset.u)));
+  klik(app, '[data-h]', b => { saring.kode = b.dataset.h; saring.aplikasi = ''; pergi('hasil'); });
+}
+function kodeBaru() {
+  const kata = ['BULAN', 'MELATI', 'KENARI', 'PELANGI', 'MAWAR', 'MERPATI', 'SAMUDRA', 'CEMARA', 'EMBUN', 'KOMET'];
+  for (;;) { const k = kata[Math.floor(Math.random() * kata.length)] + (100 + Math.floor(Math.random() * 900)); if (!D.lembar.Murid.some(m => m.Kode === k)) return k; }
+}
+function formMurid(m) {
+  const baru = !m;
+  m = m || { Kode: kodeBaru(), Panggilan: '', Tingkat: '1', 'Bacakan otomatis': 'Tidak', 'Mode fokus': 'Tidak', 'Menit fokus': '5', 'Aplikasi aktif': '' };
+  const pilih = m['Aplikasi aktif'].split(',').map(x => x.trim()).filter(Boolean);
+  buka(`<form><h2>${baru ? 'Tambah murid' : 'Ubah ' + aman(m.Panggilan)}</h2>
+    <div class="dua"><div class="medan"><label for="mP">Panggilan</label><input id="mP" required maxlength="30" value="${aman(m.Panggilan)}"></div>
+    <div class="medan"><label for="mK">Kode masuk</label><input id="mK" required maxlength="20" ${baru ? '' : 'readonly'} value="${aman(m.Kode)}"><small>${baru ? 'Dibuat otomatis, boleh diganti.' : 'Kode tidak dapat diubah.'}</small></div>
+    <div class="medan"><label for="mT">Tingkat bantuan</label><select id="mT">${[1, 2, 3].map(t => `<option value="${t}" ${String(t) === m.Tingkat ? 'selected' : ''}>${TINGKAT[t]}</option>`).join('')}</select></div>
+    <div class="medan"><label for="mM">Lama belajar sebelum jeda</label><select id="mM">${unik([3, 5, 8, 10, 15, +m['Menit fokus'] || 5]).sort((a, b) => a - b).map(x => `<option value="${x}" ${x === (+m['Menit fokus'] || 5) ? 'selected' : ''}>${x} menit</option>`).join('')}</select></div></div>
+    <label class="saklar"><input type="checkbox" id="mS" ${ya(m['Bacakan otomatis']) ? 'checked' : ''}><span><b>Bacakan otomatis</b><small>Soal dan petunjuk langsung diucapkan.</small></span></label>
+    <label class="saklar"><input type="checkbox" id="mF" ${ya(m['Mode fokus']) ? 'checked' : ''}><span><b>Mode fokus</b><small>Layar polos, timer, dan jeda gerak.</small></span></label>
+    <div class="medan" style="margin-top:14px"><span class="label">Aplikasi untuk murid ini</span><small>Tanpa centang berarti semua aplikasi kelas.</small>
+    <div class="dua">${Object.keys(APLIKASI).map(k => `<label class="saklar"><input type="checkbox" name="apl" value="${k}" ${pilih.includes(k) ? 'checked' : ''}><span>${APLIKASI[k][0]}</span></label>`).join('')}</div></div>
+    <p class="salah"></p><div class="kaki"><button class="utama">Simpan</button><button type="button" data-tutup>Batal</button>${baru ? '' : '<button type="button" class="bahaya" id="buang">Hapus murid</button>'}</div></form>`);
+  const q = s => dialog.querySelector(s);
+  q('form').onsubmit = e => {
+    e.preventDefault();
+    const o = { Kode: q('#mK').value.trim(), Panggilan: q('#mP').value, Tingkat: q('#mT').value, 'Menit fokus': q('#mM').value, 'Bacakan otomatis': q('#mS').checked ? 'Ya' : 'Tidak', 'Mode fokus': q('#mF').checked ? 'Ya' : 'Tidak', 'Aplikasi aktif': [...dialog.querySelectorAll('[name=apl]:checked')].map(x => x.value).join(',') };
+    if (!baru) o.ID = m.ID;
+    kerjakan(q('.utama'), 'simpanBaris', { lembar: 'Murid', baris: [o] }, () => { dialog.close(); pesan('Murid disimpan.'); segarkan(); }, q('.salah'));
+  };
+  klik(dialog, '#buang', () => yakin(`Hapus ${m.Panggilan}?`, 'Semua hasil dan kemajuan kartu murid ini ikut dihapus dan tidak dapat dikembalikan dari dashboard.', 'Hapus murid', (b, s) => kerjakan(b, 'hapusMurid', { id: m.ID }, () => { dialog.close(); pesan('Murid dihapus.'); segarkan(); }, s)));
+}
+
+// ---------- materi ----------
+function materi() {
+  const L = LEMBAR[lembarKini], semua = D.lembar[lembarKini], q = cariKini.toLowerCase();
+  const cocok = semua.filter(o => !q || Object.values(o).some(v => String(v).toLowerCase().includes(q)));
+  const grup = L.grup ? unik(cocok.map(o => o[L.grup])) : [''];
+  const punyaAI = lembarKini === 'Bacaan' || lembarKini === 'Cerita';
+  const item = o => `<div class="item">${o.Gambar ? `<span class="gb">${gambar(satu(o.Gambar))}</span>` : ''}<div class="isi"><b>${aman(L.judul(o))}</b><span>${aman(L.ket(o))}</span></div><span class="cap ${o.Status === 'Terbit' ? 'terbit' : ''}">${o.Status === 'Terbit' ? 'Terbit' : 'Draf'}</span><div class="baris aksi"><button data-u="${o.ID}">Ubah</button><button data-s="${o.ID}">${o.Status === 'Terbit' ? 'Jadikan draf' : 'Terbitkan'}</button></div></div>`;
+  app.innerHTML = `<h1>Materi</h1><p class="redup">Murid hanya melihat materi yang sudah terbit.</p>
+    <div class="tab">${Object.keys(LEMBAR).map(k => `<button data-l="${k}" aria-pressed="${k === lembarKini}">${LEMBAR[k].nama}</button>`).join('')}</div>
+    <p>Dipakai oleh ${L.untuk}.${lembarKini === 'Papan' ? ' Kata yang ditambahkan di sini langsung muncul di kedua aplikasi itu.' : ''}</p>
+    <div class="baris"><button class="utama" id="tambah">Tambah ${L.nama.toLowerCase()}</button>${punyaAI ? '<button id="pakaiAI">Buat draf dengan AI</button>' : ''}<input id="cari" type="search" placeholder="Cari materi" aria-label="Cari materi" value="${aman(cariKini)}" style="flex:1 1 160px"></div>
+    ${!cocok.length ? `<p style="margin-top:16px">${q ? 'Tidak ada materi yang cocok.' : 'Belum ada materi.'}</p>` : !L.grup ? cocok.map(item).join('') : grup.map((g, i) => {
+      const isi = cocok.filter(o => o[L.grup] === g).sort((a, b) => 'Urutan' in a ? a.Urutan - b.Urutan : 'Tingkat' in a ? a.Tingkat - b.Tingkat : 0), n = isi.filter(o => o.Status !== 'Terbit').length;
+      return `<details class="kelompok" data-g="${i}" ${q || terbuka.has(lembarKini + g) ? 'open' : ''}><summary><span>${aman(g)}</span><span class="redup kecil">${isi.length} baris${n ? ', ' + n + ' draf' : ', semua terbit'}</span></summary><div class="baris alat"><button data-t="${i}">Tambah di sini</button>${n ? `<button data-a="${i}">Terbitkan semua</button>` : `<button data-d="${i}">Jadikan draf semua</button>`}${['Soal', 'Papan', 'Jadwal'].includes(lembarKini) ? `<button data-c="${i}">Cetak</button>` : ''}<button class="bahaya" data-x="${i}">Hapus semua</button></div>${isi.map(item).join('')}</details>`;
+    }).join('')}`;
+  const idGrup = i => semua.filter(o => o[L.grup] === grup[i]).map(o => o.ID);
+  const status = (b, id, s) => kerjakan(b, 'ubahStatus', { lembar: lembarKini, id, status: s }, () => { pesan(s === 'Terbit' ? 'Sudah terbit dan dapat dilihat murid.' : 'Sudah menjadi draf.'); segarkan(); });
+  klik(app, '[data-l]', b => { lembarKini = b.dataset.l; cariKini = ''; materi(); });
+  klik(app, '#tambah', () => formMateri());
+  klik(app, '#pakaiAI', () => formAI(lembarKini === 'Cerita' ? 'cerita' : 'bacaan'));
+  klik(app, '[data-u]', b => formMateri(semua.find(o => o.ID === b.dataset.u)));
+  klik(app, '[data-s]', b => status(b, [b.dataset.s], b.textContent === 'Terbitkan' ? 'Terbit' : 'Draf'));
+  klik(app, '[data-a]', b => status(b, idGrup(b.dataset.a), 'Terbit'));
+  klik(app, '[data-d]', b => status(b, idGrup(b.dataset.d), 'Draf'));
+  klik(app, '[data-t]', b => formMateri(null, { [L.grup]: grup[b.dataset.t] }));
+  klik(app, '[data-c]', b => cetak(lembarKini, grup[b.dataset.c]));
+  klik(app, '[data-x]', b => { const id = idGrup(b.dataset.x); yakin(`Hapus "${grup[b.dataset.x]}"?`, `${id.length} baris akan dihapus dan tidak dapat dikembalikan dari dashboard.`, 'Hapus semua', (t, s) => kerjakan(t, 'hapus', { lembar: lembarKini, id }, () => { dialog.close(); pesan('Materi dihapus.'); segarkan(); }, s)); });
+  app.querySelectorAll('[data-g]').forEach(d => d.addEventListener('toggle', () => { const k = lembarKini + grup[d.dataset.g]; if (d.open) terbuka.add(k); else terbuka.delete(k); }));
+  const c = app.querySelector('#cari');
+  c.oninput = () => { cariKini = c.value; clearTimeout(c.t); c.t = setTimeout(() => { materi(); const n = app.querySelector('#cari'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 350); };
+}
+function pratinjau(nama, o) {
+  const pilih = (a, j) => a.length ? `<div class="p">${a.map(x => `<span class="${x.trim().toLowerCase() === String(j || '').trim().toLowerCase() ? 'ok' : ''}">${aman(x.trim())}</span>`).join('')}</div>` : '';
+  const g = o.Gambar ? `<div class="gbr">${gambar(o.Gambar)}</div>` : '';
+  if (nama === 'Soal') { const p = (o.Pilihan || '').split('|').filter(x => x.trim()); return g + `<div class="t">${aman(o.Pertanyaan) || 'Pertanyaan'}</div>` + (p.length ? pilih(p, o.Jawaban) : '<div class="p"><span>Jawaban diketik murid</span></div>'); }
+  if (nama === 'Kartu') return g + `<div class="t">${aman(o.Depan) || 'Sisi depan'}</div>` + pilih([o.Jawaban || 'Jawaban'], o.Jawaban);
+  if (nama === 'Bacaan') return `<div class="t" style="font-size:18px;font-weight:400">${aman(garis(o['Teks sederhana']).join('\n')) || 'Teks sederhana'}</div>` + garis(o.Soal).map(s => { const [t, p, j] = s.split('|'); return `<div style="margin-top:10px"><b>${aman(t)}</b>${pilih((p || '').split(';').filter(x => x.trim()), j)}</div>`; }).join('');
+  if (nama === 'Papan') return g + `<div class="t">${aman(o.Kata) || 'Kata'}</div><div>Diucapkan: ${aman(o.Ucapan || o.Kata)}</div>`;
+  if (nama === 'Cerita') return g + `<div class="t">${aman(o.Kalimat) || 'Kalimat'}</div>`;
+  return g + `<div class="t">${aman(o.Langkah) || 'Langkah'}</div><div>${aman(o.Menit || '?')} menit</div>`;
+}
+function medan([k, jenis, label, bantu, opsi], nilai, id) {
+  const isi = aman(nilai);
+  const alat = jenis === 'panjang' ? `<textarea id="${id}" data-k="${aman(k)}" ${k === 'Teks sederhana' ? 'style="min-height:190px"' : ''}>${isi}</textarea>`
+    : jenis === 'pilih' ? `<select id="${id}" data-k="${aman(k)}">${opsi.map(([v, t]) => `<option value="${v}" ${v === nilai ? 'selected' : ''}>${t}</option>`).join('')}</select>`
+    : k === 'Gambar' ? `<div class="baris"><input id="${id}" data-k="Gambar" value="${isi}" style="flex:1 1 200px;width:auto"><button type="button" data-pilih="${id}" aria-expanded="false">Pilih gambar</button></div><div class="galeri" hidden></div>`
+    : `<input id="${id}" data-k="${aman(k)}" value="${isi}" ${jenis === 'angka' ? 'type="number" min="1" inputmode="numeric"' : ''} ${jenis === 'daftar' ? `list="${id}d" autocomplete="off"` : ''}>${jenis === 'daftar' ? `<datalist id="${id}d">${unik(D.lembar[lembarKini].map(o => o[k])).map(x => `<option value="${aman(x)}">`).join('')}</datalist>` : ''}`;
+  return `<div class="medan"><label for="${id}">${label}</label>${alat}${bantu ? `<small>${bantu}</small>` : ''}</div>`;
+}
+function formMateri(o, awal) {
+  const L = LEMBAR[lembarKini], nama = lembarKini, baru = !o;
+  const isi = { Tingkat: '1', ...awal, ...o };
+  if (baru && 'grup' in L && L.medan.some(m => m[0] === 'Urutan')) isi.Urutan = String(D.lembar[nama].filter(x => x[L.grup] === isi[L.grup]).length + 1);
+  buka(`<form novalidate><h2>${baru ? 'Tambah' : 'Ubah'} ${L.nama.toLowerCase()}</h2>${L.medan.map((m, i) => medan(m, isi[m[0]] || '', 'f' + i)).join('')}
+    <span class="label" style="font-weight:700">Pratinjau</span><div class="lihat"></div><p class="salah"></p>
+    <div class="kaki"><button class="utama" data-st="Terbit">Simpan dan terbitkan</button><button data-st="Draf">Simpan draf</button><button type="button" data-tutup>Batal</button>${baru ? '' : '<button type="button" class="bahaya" id="buang">Hapus</button>'}</div></form>`);
+  const ambil = () => Object.fromEntries([...dialog.querySelectorAll('[data-k]')].map(x => [x.dataset.k, x.value]));
+  const segar = () => { dialog.querySelector('.lihat').innerHTML = pratinjau(nama, ambil()); };
+  dialog.querySelector('form').oninput = segar;
+  klik(dialog, '[data-pilih]', b => {
+    const g = dialog.querySelector('.galeri'), isian = document.getElementById(b.dataset.pilih);
+    g.hidden = !g.hidden;
+    b.setAttribute('aria-expanded', !g.hidden);
+    if (g.innerHTML) return;
+    g.innerHTML = Object.keys(ADEGAN).map(k => `<button type="button" class="besar" data-g="gambar:${k}">${rupa('gambar:' + k)}</button>`).join('') + EMOJI.map(e => `<button type="button" data-g="${e}">${e}</button>`).join('');
+    klik(g, '[data-g]', p => { isian.value = p.dataset.g; g.hidden = true; b.setAttribute('aria-expanded', 'false'); segar(); b.focus(); });
+  });
+  segar();
+  dialog.querySelector('form').onsubmit = e => e.preventDefault();
+  klik(dialog, '[data-st]', b => {
+    const kirim = { ...ambil(), Status: b.dataset.st };
+    if (!baru) kirim.ID = o.ID;
+    kerjakan(b, 'simpanBaris', { lembar: nama, baris: [kirim] }, () => { if (L.grup) terbuka.add(nama + kirim[L.grup].trim()); dialog.close(); pesan(b.dataset.st === 'Terbit' ? 'Materi terbit.' : 'Draf disimpan.'); segarkan(); }, dialog.querySelector('.salah'));
+  });
+  klik(dialog, '#buang', () => yakin('Hapus materi ini?', L.judul(o), 'Hapus', (b, s) => kerjakan(b, 'hapus', { lembar: nama, id: [o.ID] }, () => { dialog.close(); pesan('Materi dihapus.'); segarkan(); }, s)));
+}
+function cetak(nama, grup) {
+  const isi = D.lembar[nama].filter(o => o[LEMBAR[nama].grup] === grup), tempat = document.getElementById('cetak');
+  const jalankan = badan => { tempat.innerHTML = `<h1>${aman(grup)}</h1>${badan}`; if (dialog.open) dialog.close(); setTimeout(() => window.print(), 300); };
+  if (nama === 'Papan') return jalankan(`<div class="u">${isi.map(o => `<div><div class="g">${gambar(o.Gambar)}</div>${aman(o.Kata)}</div>`).join('')}</div>`);
+  if (nama === 'Jadwal') return jalankan(isi.sort((a, b) => a.Urutan - b.Urutan).map(o => `<div class="s"><span class="g">☐ ${gambar(o.Gambar)}</span> ${aman(o.Langkah)} (${aman(o.Menit)} menit)</div>`).join(''));
+  const ada = [1, 2, 3].filter(t => isi.some(o => +o.Tingkat === t));
+  buka(`<div class="dalam"><h2>Cetak LKPD</h2><p>Pilih tingkat bantuan untuk "${aman(grup)}".</p><div class="baris" style="padding-bottom:16px">${ada.map(t => `<button data-n="${t}">${TINGKAT[t]}</button>`).join('')}</div><div class="kaki"><button data-tutup>Batal</button></div></div>`);
+  klik(dialog, '[data-n]', b => jalankan('<div class="s">Kode: <span class="garis"></span> Tanggal: <span class="garis"></span></div>' + isi.filter(o => o.Tingkat === b.dataset.n).map((o, i) => `<div class="s">${o.Contoh ? `<i>Contoh: ${aman(o.Contoh)}</i><br>` : ''}${o.Gambar ? `<div class="g">${gambar(o.Gambar)}</div>` : ''}<b>${i + 1}. ${aman(o.Pertanyaan)}</b><br>${o.Pilihan ? o.Pilihan.split('|').filter(x => x.trim()).map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => `<span class="o">${aman(x[1].trim())}</span>`).join('') : '<span class="garis"></span>'}${b.dataset.n === '2' && o['Petunjuk 1'] ? `<br><small>Petunjuk: ${aman(o['Petunjuk 1'])}</small>` : ''}</div>`).join('')));
+}
+
+// ---------- draf dengan AI ----------
+function formAI(jenis) {
+  const cerita = jenis === 'cerita', pakaiApi = D.ai.cara === 'api' && D.ai.akhirKunci && ya(D.pengaturan['Izin API']);
+  if (D.ai.cara === 'mati') return buka('<div class="dalam"><h2>AI sedang tidak dipakai</h2><p>Nyalakan salin-tempel atau kunci API di menu Atur AI.</p><div class="kaki"><button class="utama" data-tutup>Mengerti</button></div></div>');
+  buka(`<div class="dalam"><h2>${cerita ? 'Buat cerita dengan AI' : 'Sederhanakan materi dengan AI'}</h2>
+    <div class="medan"><label for="aT">${cerita ? 'Tema cerita' : 'Teks materi'}</label><textarea id="aT" placeholder="${cerita ? 'Contoh: merapikan kelas sebelum pulang' : 'Tempel teks dari buku pelajaran'}"></textarea><small>Jangan memasukkan nama, kode, atau kondisi murid.</small></div>
+    <div class="medan"><label for="aK">Untuk kelas</label><select id="aK">${[1, 2, 3, 4, 5, 6].map(k => `<option ${k === 3 ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+    ${pakaiApi ? '' : `<div class="kotak"><b>1. Salin perintah</b><p>Tekan tombol ini, lalu tempel di Gemini, ChatGPT, atau AI lain.</p><button id="siapkan">Salin perintah</button> <span id="kSalin" role="status"></span><textarea id="aP" readonly hidden style="margin-top:10px" aria-label="Perintah untuk AI"></textarea></div>
+    <div class="medan"><label for="aJ">2. Tempel jawaban AI</label><textarea id="aJ" placeholder="{ … }"></textarea></div>`}
+    <p class="salah"></p><div class="kaki"><button class="utama" id="lanjut">${pakaiApi ? 'Buat draf' : '3. Lihat draf'}</button><button data-tutup>Batal</button></div></div>`);
+  const q = s => dialog.querySelector(s), isi = () => ({ jenis, teks: q('#aT').value, kelas: q('#aK').value });
+  klik(dialog, '#siapkan', b => kerjakan(b, 'perintahAI', isi(), async t => { q('#aP').value = t; q('#aP').hidden = false; q('#kSalin').textContent = await salin(t, q('#aP')) ? 'Sudah disalin.' : 'Salin teks di bawah ini.'; }, q('.salah')));
+  klik(dialog, '#lanjut', b => { const asli = q('#aT').value; kerjakan(b, pakaiApi ? 'buatDraf' : 'tempelDraf', pakaiApi ? isi() : { ...isi(), jawaban: q('#aJ').value }, d => periksaDraf(jenis, d, asli), q('.salah')); });
+}
+function periksaDraf(jenis, draf, asli) {
+  const cerita = jenis === 'cerita', nama = cerita ? 'Cerita' : 'Bacaan', L = LEMBAR[nama];
+  buka(`<form novalidate><h2>Periksa draf</h2><p>AI bisa keliru. Bandingkan dengan sumber, lalu perbaiki bila perlu.</p>
+    ${cerita ? `<div class="medan"><label for="dJ">Judul cerita</label><input id="dJ" value="${aman(draf[0].Judul)}"></div>${draf.map((d, i) => `<div class="baris" style="margin-bottom:10px"><b>${i + 1}</b><input data-g="${i}" aria-label="Gambar ${i + 1}" value="${aman(d.Gambar)}" style="width:84px;text-align:center"><input data-q="${i}" aria-label="Kalimat ${i + 1}" value="${aman(d.Kalimat)}" style="flex:1 1 180px"></div>`).join('')}`
+      : `<details class="kelompok"><summary><span>Teks asli</span></summary><p style="white-space:pre-line">${aman(asli)}</p></details><br>${L.medan.filter(m => m[0] !== 'Teks asli').map((m, i) => medan(m, draf[0][m[0]] || '', 'd' + i)).join('')}`}
+    <p class="salah"></p><div class="kaki"><button class="utama">Simpan sebagai draf</button><button type="button" data-tutup>Buang</button></div></form>`);
+  dialog.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const q = s => dialog.querySelector(s);
+    const kirim = cerita ? draf.map((d, i) => ({ ...d, Judul: q('#dJ').value, Gambar: q(`[data-g="${i}"]`).value, Kalimat: q(`[data-q="${i}"]`).value }))
+      : [{ ...draf[0], 'Teks asli': asli, ...Object.fromEntries([...dialog.querySelectorAll('[data-k]')].map(x => [x.dataset.k, x.value])) }];
+    kerjakan(q('.utama'), 'simpanBaris', { lembar: nama, baris: kirim }, () => { lembarKini = nama; terbuka.add(nama + (kirim[0].Judul || '').trim()); dialog.close(); pesan('Draf disimpan. Terbitkan bila sudah siap.'); segarkan(); }, q('.salah'));
+  };
+}
+
+// ---------- aplikasi ----------
+function aplikasi() {
+  const p = D.pengaturan, aktif = p['Aplikasi aktif'];
+  app.innerHTML = `<h1>Aplikasi</h1><p class="redup">Nyalakan yang dipakai kelas. Pilihan khusus tiap murid ada di menu Murid.</p><form>
+    ${unik(Object.values(APLIKASI).map(a => a[1])).map(f => `<div class="fokusnya ${KELAS_FOKUS[f]}"><h2>${f}</h2>${Object.keys(APLIKASI).filter(k => APLIKASI[k][1] === f).map(k => `<label class="saklar"><input type="checkbox" name="apl" value="${k}" ${aktif.includes(k) ? 'checked' : ''}>${IKON[k]}<span><b>${APLIKASI[k][0]}</b></span></label>`).join('')}</div>`).join('')}
+    <h2>Pengaturan kelas</h2><div class="dua"><div class="medan"><label for="pN">Nama kelas</label><input id="pN" maxlength="60" value="${aman(p['Nama kelas'])}"></div>
+    <div class="medan"><label for="pS">Soal dalam satu misi</label><select id="pS">${[3, 4, 5].map(n => `<option ${String(n) === p['Soal per misi'] ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>
+    <label class="saklar"><input type="checkbox" id="pK" ${ya(p['Boleh tanpa kode']) ? 'checked' : ''}><span><b>Boleh dibuka tanpa kode</b><small>Hasilnya dicatat sebagai "Tanpa kode", dan kemajuan kartu tidak tersimpan.</small></span></label>
+    <p class="salah"></p><button class="utama" style="margin-top:14px">Simpan pengaturan</button></form>`;
+  app.querySelector('form').onsubmit = e => { e.preventDefault(); const q = s => app.querySelector(s); kerjakan(q('.utama'), 'simpanPengaturan', { 'Nama kelas': q('#pN').value, 'Soal per misi': q('#pS').value, 'Boleh tanpa kode': q('#pK').checked ? 'Ya' : 'Tidak', 'Aplikasi aktif': [...app.querySelectorAll('[name=apl]:checked')].map(x => x.value).join(',') }, () => { pesan('Pengaturan disimpan.'); segarkan(); }, q('.salah')); };
+}
+
+// ---------- hasil ----------
+function barisHasil(h) {
+  const isi = [h.Jumlah && `${h.Benar} dari ${h.Jumlah} ${{ elkpd: 'benar tanpa bantuan', misi: 'benar tanpa bantuan', bacaan: 'benar tanpa bantuan', kartu: 'langsung ingat', tirukan: 'kata ditirukan', jadwal: 'langkah selesai' }[h.Aplikasi] || ''}`, h.Aplikasi !== 'cerita' && +h.Bantuan ? `${h.Bantuan} petunjuk` : '', h.Tingkat && TINGKAT[h.Tingkat], h.Detik && jam(+h.Detik), h.Rincian];
+  if (h.Aplikasi === 'cerita') isi[0] = '';
+  return `<div class="item ${kelasFokus(h.Aplikasi)}">${IKON[h.Aplikasi] || ''}<div class="isi"><b>${aman(namaMurid(h.Kode))}: ${aman((APLIKASI[h.Aplikasi] || [h.Aplikasi])[0])}, ${aman(h.Paket)}</b><span>${aman(tanggal(h.Waktu))}. ${aman(isi.filter(Boolean).join(' · '))}</span>${h['Catatan guru'] ? `<div>Catatan: ${aman(h['Catatan guru'])}</div>` : ''}</div><div class="baris aksi"><button data-cat="${h.ID}">${h['Catatan guru'] ? 'Ubah catatan' : 'Beri catatan'}</button></div></div>`;
+}
+function pasangHasil() {
+  klik(app, '[data-cat]', b => {
+    const h = D.lembar.Hasil.find(x => x.ID === b.dataset.cat);
+    buka(`<form><h2>Catatan guru</h2><div class="medan"><label for="cT">${aman(namaMurid(h.Kode))}, ${aman(h.Paket)}</label><textarea id="cT" maxlength="500">${aman(h['Catatan guru'])}</textarea><small>Tulis perilaku belajar yang terlihat, bukan diagnosis.</small></div><p class="salah"></p><div class="kaki"><button class="utama">Simpan</button><button type="button" data-tutup>Batal</button></div></form>`);
+    dialog.querySelector('form').onsubmit = e => { e.preventDefault(); kerjakan(dialog.querySelector('.utama'), 'catatan', { id: h.ID, teks: dialog.querySelector('#cT').value }, () => { dialog.close(); pesan('Catatan disimpan.'); segarkan(); }, dialog.querySelector('.salah')); };
+  });
+}
+function hasil() {
+  const H = D.lembar.Hasil, kode = unik([...D.lembar.Murid.map(m => m.Kode), ...H.map(h => h.Kode)]);
+  const kena = H.filter(h => (!saring.kode || h.Kode === saring.kode) && (!saring.aplikasi || h.Aplikasi === saring.aplikasi));
+  const rekap = kode.filter(k => !saring.kode || k === saring.kode).map(k => {
+    const h = H.filter(x => x.Kode === k); if (!h.length) return '';
+    const m = D.lembar.Murid.find(x => x.Kode === k), akhir = [...h].reverse().find(x => x.Aplikasi === 'elkpd' && x.Saran), kotak = D.kotak[k];
+    const saran = m && akhir && akhir.Tingkat === m.Tingkat && akhir.Saran !== m.Tingkat ? akhir.Saran : '';
+    const hitung = Object.keys(APLIKASI).map(a => [APLIKASI[a][0], h.filter(x => x.Aplikasi === a).length]).filter(x => x[1]);
+    return `<div class="item"><div class="isi"><b>${aman(namaMurid(k))}</b><span>${hitung.map(([n, j]) => `${n} ${j}×`).join(' · ')}</span>${kotak ? `<div class="kecil">Kartu dikuasai: ${kotak[3] + kotak[4]} dari ${kotak.reduce((a, b) => a + b, 0)}</div><div class="kemajuan"><i style="width:${(kotak[3] + kotak[4]) / kotak.reduce((a, b) => a + b, 0) * 100}%"></i></div>` : ''}</div>${saran ? `<div class="kotak" style="margin:0">Saran dari ${aman(akhir.Paket)}: <b>${TINGKAT[saran].toLowerCase()}</b> <button data-sr="${m.ID}" data-ti="${saran}">Terapkan</button></div>` : ''}</div>`;
+  }).join('');
+  app.innerHTML = `<h1>Hasil</h1><p class="redup">Angka ini membantu guru mengamati. Keputusan bantuan tetap pada guru.</p>
+    <div class="dua"><div class="medan"><label for="sK">Murid</label><select id="sK"><option value="">Semua murid</option>${kode.map(k => `<option value="${aman(k)}" ${k === saring.kode ? 'selected' : ''}>${aman(namaMurid(k))}</option>`).join('')}</select></div>
+    <div class="medan"><label for="sA">Aplikasi</label><select id="sA"><option value="">Semua aplikasi</option>${Object.keys(APLIKASI).filter(k => k !== 'papan').map(k => `<option value="${k}" ${k === saring.aplikasi ? 'selected' : ''}>${APLIKASI[k][0]}</option>`).join('')}</select></div></div>
+    <details class="kotak" open><summary><b>Cara membaca hasil</b></summary><ol>
+      <li>Pilih nama murid di atas untuk melihat hasilnya saja.</li>
+      <li><b>4 dari 5 benar tanpa bantuan</b> berarti 4 soal dijawab benar pada percobaan pertama, tanpa petunjuk.</li>
+      <li><b>Saran</b> muncul dari E-LKPD. Bila 80% atau lebih benar tanpa bantuan, bantuannya disarankan dikurangi. Bila kurang dari 40%, bantuannya disarankan ditambah.</li>
+      <li>Tekan <b>Terapkan</b> bila Anda setuju dengan sarannya.</li></ol></details>
+    ${rekap ? `<h2>Ringkasan murid</h2>${rekap}` : ''}<h2>Riwayat</h2>${[...kena].reverse().slice(0, 100).map(barisHasil).join('') || '<p>Belum ada hasil untuk pilihan ini.</p>'}${kena.length > 100 ? '<p class="redup">Menampilkan 100 hasil terbaru. Riwayat lengkap ada di lembar Hasil.</p>' : ''}
+    <p class="redup kecil" style="margin-top:16px">Pemakaian Papan Bicara tidak dicatat agar komunikasi murid tetap pribadi.</p>`;
+  app.querySelector('#sK').onchange = e => { saring.kode = e.target.value; hasil(); };
+  app.querySelector('#sA').onchange = e => { saring.aplikasi = e.target.value; hasil(); };
+  klik(app, '[data-sr]', b => kerjakan(b, 'simpanBaris', { lembar: 'Murid', baris: [{ ID: b.dataset.sr, Tingkat: b.dataset.ti }] }, () => { pesan('Tingkat bantuan diperbarui.'); segarkan(); }));
+  pasangHasil();
+}
+
+// ---------- pengaturan AI ----------
+function ai() {
+  const a = D.ai, izin = ya(D.pengaturan['Izin API']);
+  app.innerHTML = `<h1>Pengaturan AI</h1><p class="redup">AI hanya membantu guru membuat draf bacaan dan cerita. Semua aplikasi tetap berjalan tanpa AI.</p>
+    <label class="saklar"><input type="checkbox" id="iz" ${izin ? 'checked' : ''}><span><b>Izinkan pemakaian kunci API</b><small>Baca dulu ketentuan penyedia AI, terutama tentang batas usia pengguna.</small></span></label>
+    ${D.akun.sandiAwal ? '<div class="kotak">Kunci API baru dapat dipakai setelah password awal diganti di menu Beranda.</div>' : ''}
+    <form><h2>Cara memakai AI</h2>
+    ${[['mati', 'Tidak dipakai', ''], ['salin', 'Salin-tempel', 'Tanpa kunci. Perintah disalin ke Gemini atau AI lain, lalu jawabannya ditempel.'], ['api', 'Kunci API', izin ? 'Draf dibuat langsung dari dashboard.' : 'Nyalakan dulu izin di atas.']].map(([v, n, k]) => `<label class="saklar"><input type="radio" name="cara" value="${v}" ${a.cara === v ? 'checked' : ''} ${v === 'api' && !izin ? 'disabled' : ''}><span><b>${n}</b><small>${k}</small></span></label>`).join('')}
+    <div id="api"><h2>Kunci API</h2><div class="dua"><div class="medan"><label for="aiP">Penyedia</label><select id="aiP"><option value="gemini">Gemini</option><option value="lain" ${a.penyedia === 'lain' ? 'selected' : ''}>Lainnya (format OpenAI)</option></select></div>
+    <div class="medan"><label for="aiM">Model</label><input id="aiM" autocomplete="off" value="${aman(a.model)}"><small id="kM"></small></div></div>
+    <div class="medan" id="mA"><label for="aiA">Alamat API</label><input id="aiA" type="url" value="${aman(a.alamat)}"><small>Alamat dasar dari penyedia, biasanya diakhiri /v1.</small></div>
+    <div class="medan"><label for="aiK">Kunci</label><input id="aiK" type="password" autocomplete="off" placeholder="${a.akhirKunci ? 'Tersimpan, berakhiran ' + aman(a.akhirKunci) : 'Tempel kunci API'}"><small>Kunci dipakai bersama semua guru yang masuk ke dashboard ini. Kunci tidak ditulis di Spreadsheet dan tidak ditampilkan lagi. Biaya mengikuti penyedia.</small></div></div>
+    <p class="salah"></p><div class="baris" style="margin-top:14px"><button class="utama">Simpan</button><button type="button" id="uji">Uji sambungan</button>${a.akhirKunci ? '<button type="button" class="bahaya" id="buang">Hapus kunci</button>' : ''}</div><p id="kU" role="status" style="margin-top:10px;font-weight:700"></p></form>`;
+  const q = s => app.querySelector(s), cara = () => q('[name=cara]:checked') ? q('[name=cara]:checked').value : 'mati';
+  const atur = () => { q('#api').hidden = q('#uji').hidden = cara() !== 'api'; const lain = q('#aiP').value === 'lain'; q('#mA').hidden = !lain; q('#kM').textContent = lain ? 'Wajib diisi sesuai penyedia.' : `Kosongkan untuk memakai ${a.modelBawaan}.`; };
+  app.querySelectorAll('[name=cara],#aiP').forEach(x => { x.onchange = atur; });
+  atur();
+  if (q('#iz')) q('#iz').onchange = async e => { const nilai = e.target.checked ? 'Ya' : 'Tidak'; e.target.disabled = true; try { D = await server('simpanPengaturan', { 'Izin API': nilai }); pesan(nilai === 'Ya' ? 'Kunci API diizinkan.' : 'Kunci API tidak diizinkan.'); } catch (x) { pesan(x.message); } ai(); };
+  const simpan = (b, lalu) => kerjakan(b, 'simpanAI', { cara: cara(), penyedia: q('#aiP').value, model: q('#aiM').value, alamat: q('#aiA').value, kunci: q('#aiK').value }, h => { D.ai = h; lalu(); }, q('.salah'));
+  q('form').onsubmit = e => { e.preventDefault(); simpan(q('.utama'), () => { pesan('Pengaturan AI disimpan.'); ai(); }); };
+  klik(app, '#uji', b => simpan(b, async () => { ai(); const k = app.querySelector('#kU'); k.textContent = 'Menguji…'; try { await server('ujiAI'); k.textContent = 'Tersambung. AI siap dipakai.'; } catch (x) { k.textContent = x.message; } }));
+  klik(app, '#buang', b => kerjakan(b, 'hapusKunci', {}, h => { D.ai = h; pesan('Kunci dihapus.'); ai(); }));
+}
+
+// ---------- akun dan pintu masuk ----------
+const lihatSandi = '<label class="saklar" style="border:0"><input type="checkbox" id="intip"><span>Tampilkan password</span></label>';
+const pasangIntip = akar => { akar.querySelector('#intip').onchange = e => akar.querySelectorAll('[data-sandi]').forEach(i => { i.type = e.target.checked ? 'text' : 'password'; }); };
+
+function formAkun() {
+  buka(`<form><h2>Akun guru</h2>
+    <div class="medan"><label for="kN">Username</label><input id="kN" maxlength="40" autocomplete="username" autocapitalize="none" value="${aman(D.akun.username)}"></div>
+    <div class="medan"><label for="kL">Password sekarang</label><input id="kL" type="password" data-sandi maxlength="60" autocomplete="current-password"></div>
+    <div class="medan"><label for="kB">Password baru</label><input id="kB" type="password" data-sandi maxlength="60" autocomplete="new-password"><small>Minimal 8 karakter. Catat di tempat aman. Guru lain perlu masuk lagi dengan password baru.</small></div>
+    ${lihatSandi}<p class="salah"></p><div class="kaki"><button class="utama">Simpan</button><button type="button" data-tutup>Batal</button></div></form>`);
+  pasangIntip(dialog);
+  const q = s => dialog.querySelector(s);
+  q('form').onsubmit = async e => {
+    e.preventDefault();
+    const b = q('.utama');
+    b.disabled = true; q('.salah').textContent = '';
+    try {
+      simpanToken((await panggil('gantiAkun', token, { username: q('#kN').value, lama: q('#kL').value, baru: q('#kB').value })).token);
+      D = await server('muat');
+      dialog.close(); pesan('Password sudah diganti.'); segarkan();
+    } catch (x) { if (q('.salah')) q('.salah').textContent = x.message; } finally { b.disabled = false; }
+  };
+}
+
+function formMasuk(kabar = '') {
+  document.querySelector('nav').hidden = true;
+  app.innerHTML = `<form class="masuk"><button type="button" id="balik">← Halaman murid</button><div class="salam"><div><h1>Dashboard guru</h1><p>Atur murid, materi, dan aplikasi, lalu lihat hasilnya.</p></div>${kucing('senang')}</div>
+    <div class="medan"><label for="uN">Username</label><input id="uN" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="medan"><label for="uS">Password</label><input id="uS" type="password" data-sandi maxlength="60" autocomplete="current-password"></div>
+    ${lihatSandi}<p class="salah" role="alert">${aman(kabar)}</p><button class="utama">Masuk</button>
+    <p class="redup kecil" style="margin-top:16px">Lupa password? Lihat baris admin_password di lembar Pengaturan pada Spreadsheet.</p></form>`;
+  const q = s => app.querySelector(s);
+  pasangIntip(app);
+  klik(app, '#balik', keMurid);
+  q('form').onsubmit = async e => {
+    e.preventDefault();
+    const b = q('.utama'), salah = q('.salah');
+    if (!q('#uN').value.trim() || !q('#uS').value) { salah.textContent = 'Isi username dan password.'; return; }
+    b.disabled = true; b.textContent = 'Memeriksa…'; salah.textContent = '';
+    try {
+      simpanToken((await panggil('masukGuru', q('#uN').value, q('#uS').value, ALAMAT_MURID)).token);
+      await siap();
+    } catch (x) { salah.textContent = x.message; b.disabled = false; b.textContent = 'Masuk'; }
+  };
+}
+
+// ---------- mulai ----------
+async function siap() {
+  if (!token) return formMasuk();
+  try { D = await server('muat'); if (!app.isConnected) return; document.querySelector('nav').hidden = false; pergi('beranda'); }
+  catch (e) {
+    if (!token || !app.isConnected) return;
+    document.querySelector('nav').hidden = true;
+    app.innerHTML = `<h1>Dashboard belum terbuka</h1><p>${aman(e.message)}</p><div class="baris"><button class="utama" id="ulang">Coba lagi</button><button id="balik">Halaman murid</button></div>`;
+    klik(app, '#ulang', siap); klik(app, '#balik', keMurid);
+  }
+}
+siap();
+return () => { clearTimeout(jedaPesan); if (dialog.open) dialog.close(); };
+}
+
+// ---------- berpindah halaman ----------
+const RANGKA = {
+  murid: `<main id="app"><h1>Teman Belajar</h1><p>Sedang menyiapkan pelajaran…</p></main>`,
+  guru: `<div class="rangka"><nav aria-label="Menu dashboard"></nav><main id="app"><h1>Dashboard guru</h1><p>Memuat data…</p></main></div>
+<dialog id="dialog"></dialog>
+<div id="pesan" role="status" hidden></div>
+<div id="cetak"></div>`
+};
+let tutup = null;
+function tampilkan(guru) {
+  if (tutup) tutup();
+  document.getElementById('gayaMurid').media = guru ? 'not all' : 'all';
+  document.getElementById('gayaGuru').media = guru ? 'all' : 'not all';
+  document.title = guru ? 'Dashboard guru Teman Belajar' : 'Teman Belajar';
+  document.body.className = '';
+  document.body.innerHTML = guru ? RANGKA.guru : RANGKA.murid;
+  window.scrollTo(0, 0);
+  tutup = guru ? dashboardGuru() : halamanMurid();
+}
+// Alamat berakhiran #guru langsung membuka dashboard, jadi dapat disimpan sebagai penanda.
+const keGuru = () => { if (DI_GOOGLE) tampilkan(true); else location.hash = 'guru'; };
+const keMurid = () => { if (DI_GOOGLE) tampilkan(false); else location.hash = ''; };
+window.addEventListener('hashchange', () => tampilkan(location.hash === '#guru'));
+tampilkan(location.hash === '#guru');
+}
+</script>
+</body>
+</html>
